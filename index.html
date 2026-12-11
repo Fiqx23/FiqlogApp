@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>FiqLog — Log Riset &amp; Rencana</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z'/%3E%3Cpath d='M8 7h8M8 11h6'/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22FiqLog%22%2C%22short_name%22%3A%22FiqLog%22%2C%22description%22%3A%22Log%20riset%20dan%20daftar%20rencana%20offline-first%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F8FAFC%22%2C%22theme_color%22%3A%22%234f46e5%22%7D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Merriweather:wght@400;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #F8FAFC;
+    --line: #dbe4f0;
+    --margin: #f5b5b5;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --border-soft: #e2e8f0;
+    --surface-hover: rgba(148, 163, 184, 0.16);
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-soft: #eef2ff;
+    --accent-ink: #3730a3;
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.1);
+    --warn-bg: #fef3c7;
+    --warn-ink: #92400e;
+    --warn-border: #fcd34d;
+    --ok-bg: #dcfce7;
+    --ok-ink: #166534;
+    --heat-0: #e2e8f0;
+    --heat-1: #c7d2fe;
+    --heat-2: #818cf8;
+    --heat-3: #4f46e5;
+    --heat-4: #312e81;
+    --prose-size: 16px;
+    --prose-lh: 1.68;
+    --editor-size: 16px;
+  }
+  .theme-sepia {
+    --bg: #FBF7EF;
+    --line: #EFE5D5;
+    --margin: #E2B4A6;
+    --card: #FFFDF8;
+    --ink: #2C241B;
+    --muted: #786B5E;
+    --border: #E6DCCD;
+    --border-soft: #EFE7DA;
+    --surface-hover: rgba(120, 107, 94, 0.12);
+    --heat-0: #EFE7DA;
+  }
+  .theme-sage {
+    --bg: #F2F6F3;
+    --line: #DCE7DF;
+    --margin: #D8B4B4;
+    --card: #FAFCFA;
+    --ink: #1B2A22;
+    --muted: #5C7065;
+    --border: #CFDCD3;
+    --border-soft: #E1EBE4;
+    --surface-hover: rgba(92, 112, 101, 0.13);
+    --heat-0: #E1EBE4;
+  }
+  .dark {
+    --bg: #0F172A;
+    --line: #1e2b45;
+    --margin: #7f3b3b;
+    --card: #1e293b;
+    --ink: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-soft: #334155;
+    --surface-hover: rgba(148, 163, 184, 0.18);
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --accent-soft: rgba(79, 70, 229, 0.22);
+    --accent-ink: #c7d2fe;
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --warn-bg: rgba(120, 53, 15, 0.55);
+    --warn-ink: #fcd34d;
+    --warn-border: #92400e;
+    --ok-bg: rgba(22, 101, 52, 0.45);
+    --ok-ink: #86efac;
+    --heat-0: #1e293b;
+    --heat-1: #312e81;
+    --heat-2: #4338ca;
+    --heat-3: #6366f1;
+    --heat-4: #a5b4fc;
+  }
+  .theme-oled {
+    --bg: #000000;
+    --line: #161920;
+    --margin: #5C2828;
+    --card: #0B0D10;
+    --ink: #D4D4D8;
+    --muted: #8E8E98;
+    --border: #22252C;
+    --border-soft: #1B1E24;
+    --surface-hover: rgba(212, 212, 216, 0.12);
+    --heat-0: #14161B;
+  }
+
+  /* Accent Palettes */
+  [data-accent="emerald"] { --accent: #059669; --accent-hover: #047857; --accent-soft: #ecfdf5; --accent-ink: #065f46; --heat-1: #a7f3d0; --heat-2: #34d399; --heat-3: #059669; --heat-4: #064e3b; }
+  .dark[data-accent="emerald"] { --accent: #10b981; --accent-hover: #059669; --accent-soft: rgba(16, 185, 129, 0.2); --accent-ink: #6ee7b7; --heat-1: #064e3b; --heat-2: #047857; --heat-3: #10b981; --heat-4: #6ee7b7; }
+  [data-accent="amber"] { --accent: #d97706; --accent-hover: #b45309; --accent-soft: #fffbeb; --accent-ink: #92400e; --heat-1: #fde68a; --heat-2: #fbbf24; --heat-3: #d97706; --heat-4: #78350f; }
+  .dark[data-accent="amber"] { --accent: #f59e0b; --accent-hover: #d97706; --accent-soft: rgba(245, 158, 11, 0.2); --accent-ink: #fcd34d; --heat-1: #78350f; --heat-2: #b45309; --heat-3: #f59e0b; --heat-4: #fde68a; }
+  [data-accent="rose"] { --accent: #e11d48; --accent-hover: #be123c; --accent-soft: #fff1f2; --accent-ink: #9f1239; --heat-1: #fecdd3; --heat-2: #fb7185; --heat-3: #e11d48; --heat-4: #881337; }
+  .dark[data-accent="rose"] { --accent: #f43f5e; --accent-hover: #e11d48; --accent-soft: rgba(244, 63, 94, 0.2); --accent-ink: #fda4af; --heat-1: #881337; --heat-2: #be123c; --heat-3: #f43f5e; --heat-4: #fecdd3; }
+  [data-accent="terracotta"] { --accent: #c2410c; --accent-hover: #9a3412; --accent-soft: #fff7ed; --accent-ink: #7c2d12; --heat-1: #fed7aa; --heat-2: #fb923c; --heat-3: #c2410c; --heat-4: #7c2d12; }
+  .dark[data-accent="terracotta"] { --accent: #ea580c; --accent-hover: #c2410c; --accent-soft: rgba(234, 88, 12, 0.22); --accent-ink: #fdba74; --heat-1: #7c2d12; --heat-2: #9a3412; --heat-3: #ea580c; --heat-4: #fed7aa; }
+  html, body { margin: 0; padding: 0; min-height: 100vh; }
+  body { background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; }
+  h1, h2, h3, p, ul, ol, pre, blockquote { margin: 0; }
+
+  .f-inter { font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  .f-montserrat { font-family: 'Montserrat', system-ui, -apple-system, sans-serif; font-weight: 500; }
+  .f-montserrat .md-prose, .f-montserrat .inp-editor, .f-montserrat .todo-text { font-weight: 600; }
+  .f-atkinson { font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif; }
+  .f-merriweather { font-family: 'Merriweather', Georgia, Cambria, 'Times New Roman', serif; }
+  .f-jetbrains { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  .bg-lined {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, transparent 54px, var(--margin) 54px, var(--margin) 56px, transparent 56px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--line) 31px, var(--line) 32px);
+    background-attachment: local;
+  }
+  .bg-ruled {
+    background-color: var(--bg);
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--line) 31px, var(--line) 32px);
+    background-attachment: local;
+  }
+  .bg-dots {
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--line) 1.35px, transparent 1.35px);
+    background-size: 20px 20px;
+    background-attachment: local;
+  }
+  .bg-grid {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-attachment: local;
+  }
+  .bg-clean { background-color: var(--bg); }
+
+  /* Layout */
+  .app-shell { display: flex; min-height: 100vh; }
+  .main-area { flex: 1 1 0%; min-width: 0; }
+  .view-wrap { max-width: 50rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem 1.25rem; }
+  .view-wrap.lined-pad { padding-left: 4.25rem; }
+  .view-wrap.editor-wide { max-width: 64rem; }
+  @media (max-width: 1100px) {
+    .view-wrap.sb-closed:not(.lined-pad) { padding-top: 3.35rem; }
+  }
+
+  /* Sidebar */
+  .sidebar-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 30; }
+  .sidebar {
+    background: var(--card);
+    width: 16.5rem;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    height: 100vh;
+  }
+  .sidebar-head {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-nav { padding: 0.75rem; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.25rem; }
+  .sidebar-foot { padding: 0.75rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.82rem; }
+  .visual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+  .visual-row { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding-top: 0.15rem; }
+  .seg-group { display: inline-flex; border: 1px solid var(--border); border-radius: 0.45rem; overflow: hidden; }
+  .seg-btn { padding: 0.22rem 0.48rem; font-size: 0.74rem; font-weight: 600; color: var(--ink); transition: background-color 0.15s, opacity 0.15s; }
+  .seg-btn:hover:not(:disabled) { background: var(--surface-hover); }
+  .seg-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .seg-btn.active { background: var(--accent); color: #fff; }
+  .swatch-group { display: inline-flex; align-items: center; gap: 0.32rem; }
+  .swatch {
+    width: 1.05rem; height: 1.05rem; border-radius: 9999px; border: 2px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .swatch:hover { transform: scale(1.12); }
+  .swatch.active { border-color: var(--ink); transform: scale(1.12); }
+  .sidebar-open-btn {
+    position: fixed; top: 0.75rem; left: 0.75rem; z-index: 30;
+    background: var(--card); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  }
+  @media (min-width: 768px) {
+    .sidebar-backdrop { display: none !important; }
+    .sidebar { position: sticky; }
+  }
+
+  .nav-btn {
+    width: 100%; display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.55rem 0.75rem; border-radius: 0.5rem;
+    text-align: left; font-size: 0.875rem; font-weight: 500;
+    transition: background-color 0.15s;
+  }
+  .nav-btn:hover { background: var(--surface-hover); }
+  .nav-btn.active { background: var(--accent); color: #fff; }
+  .nav-badge {
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 9999px;
+    background: var(--border-soft); color: var(--ink);
+  }
+  .nav-btn.active .nav-badge { background: rgba(255, 255, 255, 0.25); color: #fff; }
+
+  /* Common Components */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1rem;
+  }
+  .card-sm { padding: 0.75rem; border-radius: 0.625rem; }
+  .card-dashed { border-style: dashed; text-align: center; padding: 2.5rem 1rem; }
+  .card-pinned { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-soft); }
+
+  .h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.01em; }
+  .h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .muted { color: var(--muted); }
+  .text-xs { font-size: 0.75rem; }
+  .text-sm { font-size: 0.875rem; }
+  .text-lg { font-size: 1.125rem; }
+  .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  .inp {
+    width: 100%; border: 1px solid var(--border); border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem; background: transparent; color: var(--ink);
+  }
+  .inp:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .inp-sm { padding: 0.3rem 0.55rem; font-size: 0.8rem; }
+  .inp-auto { width: auto; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+    padding: 0.48rem 0.85rem; border-radius: 0.5rem; font-weight: 600; font-size: 0.85rem;
+    transition: background-color 0.15s, opacity 0.15s;
+    white-space: nowrap;
+  }
+  .btn-xs { padding: 0.28rem 0.55rem; font-size: 0.76rem; border-radius: 0.4rem; }
+  .btn-p { background: var(--accent); color: #fff; }
+  .btn-p:hover { background: var(--accent-hover); }
+  .btn-s { border: 1px solid var(--border); color: var(--ink); }
+  .btn-s:hover { background: var(--surface-hover); }
+  .btn-d { color: var(--danger); }
+  .btn-d:hover { background: var(--danger-soft); }
+  .btn-full { width: 100%; justify-content: flex-start; }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.25rem;
+    font-size: 0.75rem; padding: 0.25rem 0.7rem; border-radius: 9999px;
+    border: 1px solid var(--border); color: var(--ink);
+    user-select: none; -webkit-user-select: none;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+  .chip:hover { background: var(--surface-hover); }
+  .chip-active { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
+  .chip-add { border-style: dashed; border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.25rem;
+    font-size: 0.73rem; padding: 0.15rem 0.5rem; border-radius: 0.375rem; font-weight: 500;
+  }
+  .badge-cat { background: var(--accent-soft); color: var(--accent-ink); border-radius: 9999px; padding: 0.2rem 0.65rem; }
+  .badge-tag { background: var(--surface-hover); color: var(--ink); border-radius: 9999px; border: 1px solid var(--border-soft); cursor: pointer; }
+  .badge-tag:hover { border-color: var(--accent); color: var(--accent); }
+  .badge-over { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .dark .badge-over { background: rgba(127, 29, 29, 0.55); color: #fca5a5; border-color: #991b1b; }
+  .badge-today { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .badge-due { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--border); }
+  .badge-neutral { background: var(--surface-hover); color: var(--muted); }
+  .badge-jump {
+    background: var(--surface-hover); color: var(--ink); border: 1px solid var(--border-soft);
+    cursor: pointer; text-decoration: none;
+  }
+  .badge-jump:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Flex & Grid utilities */
+  .flex { display: flex; }
+  .flex-wrap { flex-wrap: wrap; }
+  .flex-col { flex-direction: column; }
+  .flex-1 { flex: 1 1 0%; min-width: 0; }
+  .items-center { align-items: center; }
+  .items-start { align-items: flex-start; }
+  .justify-between { justify-content: space-between; }
+  .justify-end { justify-content: flex-end; }
+  .gap-1 { gap: 0.25rem; }
+  .gap-2 { gap: 0.5rem; }
+  .gap-3 { gap: 0.75rem; }
+  .gap-4 { gap: 1rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .grid-kpi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  @media (min-width: 640px) {
+    .grid-kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .space-y-2 > * + * { margin-top: 0.5rem; }
+  .space-y-3 > * + * { margin-top: 0.75rem; }
+  .space-y-4 > * + * { margin-top: 1rem; }
+  .mt-1 { margin-top: 0.25rem; }
+  .mt-2 { margin-top: 0.5rem; }
+  .mt-3 { margin-top: 0.75rem; }
+  .mt-4 { margin-top: 1rem; }
+  .mb-2 { margin-bottom: 0.5rem; }
+  .mb-3 { margin-bottom: 0.75rem; }
+  .mb-4 { margin-bottom: 1rem; }
+  .mb-6 { margin-bottom: 1.5rem; }
+  .hidden { display: none !important; }
+
+  /* Todo & Log specifics */
+  .todo-text { transition: color 0.2s, opacity 0.2s; word-break: break-word; font-size: calc(var(--prose-size) * 0.94); }
+  .todo-done .todo-text { text-decoration: line-through; opacity: 0.5; }
+  .chk { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; margin-top: 0.15rem; }
+
+  .log-head { cursor: default; }
+  [data-ctx] { -webkit-tap-highlight-color: transparent; }
+  .log-body { user-select: text; -webkit-user-select: text; word-break: break-word; }
+  .log-clamp { max-height: 11.5rem; overflow: hidden; position: relative; }
+  .log-fade {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 3rem;
+    background: linear-gradient(to bottom, transparent, var(--card));
+    pointer-events: none;
+  }
+
+  /* Markdown Prose & Arabic / Tables */
+  .md-prose { font-size: var(--prose-size); line-height: var(--prose-lh); }
+  .md-prose > * + * { margin-top: 0.55rem; }
+  .md-prose [dir="auto"] { unicode-bidi: plaintext; text-align: start; }
+  .ar-text { font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Geeza Pro', serif; line-height: 1.95; font-size: 1.08em; }
+  .md-prose h1, .md-prose h2, .md-prose h3, .md-prose h4, .md-prose h5, .md-prose h6 { font-weight: 700; line-height: 1.3; margin-top: 0.75rem; }
+  .md-prose h1 { font-size: 1.18rem; }
+  .md-prose h2 { font-size: 1.08rem; }
+  .md-prose h3 { font-size: 0.98rem; }
+  .md-prose h4, .md-prose h5, .md-prose h6 { font-size: 0.92rem; }
+  .md-prose hr { border: 0; border-top: 1px solid var(--border); margin: 0.85rem 0; }
+  .md-prose ul, .md-prose ol { padding-inline-start: 1.35rem; }
+  .md-prose ul { list-style: disc; }
+  .md-prose ol { list-style: decimal; }
+  .md-prose ul ul, .md-prose ol ul { list-style: circle; margin-top: 0.2rem; }
+  .md-prose ol ol, .md-prose ul ol { list-style: lower-alpha; margin-top: 0.2rem; }
+  .md-prose blockquote {
+    border-inline-start: 3px solid var(--accent); padding: 0.3rem 0.75rem;
+    background: var(--surface-hover); border-radius: 0.375rem; color: var(--muted);
+  }
+  .md-prose code {
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.82em;
+    background: var(--surface-hover); padding: 0.12rem 0.35rem; border-radius: 0.25rem;
+  }
+  .md-prose pre {
+    background: #0f172a; color: #e2e8f0; padding: 0.75rem; border-radius: 0.5rem;
+    overflow-x: auto; font-size: 0.8rem; direction: ltr; text-align: left;
+  }
+  .md-prose pre code { background: none; padding: 0; color: inherit; }
+  .table-wrap { overflow-x: auto; margin: 0.6rem 0; }
+  .md-prose table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+  .md-prose th, .md-prose td { border: 1px solid var(--border); padding: 0.42rem 0.65rem; text-align: start; vertical-align: top; }
+  .md-prose th { background: var(--surface-hover); font-weight: 700; }
+  mark.hl { background: #fef08a; color: #1e293b; padding: 0 0.15rem; border-radius: 0.2rem; }
+  .dark mark.hl { background: #ca8a04; color: #fff; }
+  .log-title-link { cursor: pointer; transition: color 0.15s; }
+  .log-title-link:hover { color: var(--accent); }
+  .toc-box { background: var(--surface-hover); border: 1px solid var(--border-soft); border-radius: 0.6rem; padding: 0.65rem 0.9rem; margin: 0.75rem 0; }
+  .toc-link { display: block; text-align: start; font-size: 0.83rem; padding: 0.18rem 0; color: var(--accent); }
+  .toc-link:hover { text-decoration: underline; }
+  #f_content, #f_title, #newTodo, #editTodoInput { unicode-bidi: plaintext; }
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 65; background: rgba(2, 6, 23, 0.6);
+    display: flex; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 0.85rem;
+    padding: 1.15rem; width: 100%; max-width: 28rem; box-shadow: 0 16px 36px rgba(0,0,0,0.28);
+  }
+  .style-opt {
+    display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border); border-radius: 0.55rem; cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
+  }
+  .style-opt.active { border-color: var(--accent); background: var(--accent-soft); }
+
+  .md-toolbar {
+    display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.35rem; align-items: center;
+  }
+  .inp-editor {
+    min-height: 55vh; line-height: var(--prose-lh); font-size: var(--editor-size); resize: vertical; padding: 0.85rem 1rem;
+  }
+  .editor-preview {
+    min-height: 55vh; padding: 0.85rem 1rem; border: 1px solid var(--border);
+    border-radius: 0.5rem; background: var(--bg);
+  }
+
+  /* Attachments & References */
+  .thumb-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+  .thumb-item {
+    position: relative; width: 4.75rem; height: 4.75rem; border-radius: 0.5rem;
+    overflow: hidden; border: 1px solid var(--border); background: var(--bg);
+  }
+  .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+  .thumb-rm {
+    position: absolute; top: 2px; right: 2px; width: 1.25rem; height: 1.25rem;
+    border-radius: 9999px; background: rgba(15, 23, 42, 0.78); color: #fff;
+    font-size: 0.7rem; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Stats & Heatmap */
+  .kpi-val { font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+  .kpi-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+  .heat-wrap { overflow-x: auto; padding-bottom: 0.25rem; }
+  .heat-grid { display: inline-grid; grid-auto-flow: column; grid-template-rows: repeat(7, 13px); gap: 3px; }
+  .heat-cell { width: 13px; height: 13px; border-radius: 3px; background: var(--heat-0); }
+  .heat-1 { background: var(--heat-1); }
+  .heat-2 { background: var(--heat-2); }
+  .heat-3 { background: var(--heat-3); }
+  .heat-4 { background: var(--heat-4); }
+  .bar-track { height: 0.5rem; border-radius: 9999px; background: var(--surface-hover); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 9999px; background: var(--accent); transition: width 0.3s; }
+
+  /* Summary Strip */
+  .strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+    padding: 0.6rem 0.85rem; border-radius: 0.625rem; border: 1px solid var(--border);
+    background: var(--card); margin-bottom: 1rem; font-size: 0.8rem;
+  }
+
+  /* Context menu, Toast, Lightbox, Animations */
+  .ctx-menu {
+    position: fixed; z-index: 50; min-width: 11.5rem; border-radius: 0.6rem;
+    background: var(--card); border: 1px solid var(--border);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22); overflow: hidden;
+  }
+  .ctx-item {
+    display: block; width: 100%; text-align: left; padding: 0.55rem 0.9rem; font-size: 0.85rem;
+  }
+  .ctx-item:hover { background: var(--surface-hover); }
+  .toast {
+    position: fixed; bottom: 1rem; right: 1rem; z-index: 60;
+    background: #0f172a; color: #fff; padding: 0.55rem 1rem;
+    border-radius: 0.55rem; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); font-size: 0.85rem;
+  }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 70; background: rgba(2, 6, 23, 0.88);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .lightbox img { max-width: 95vw; max-height: 82vh; border-radius: 0.5rem; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+  .fade-in { animation: fade 0.2s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .log-highlight { animation: pulseRing 2s ease; }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 4px var(--accent); }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+
+  /* Print Styles */
+  #printArea { display: none; }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    #app, #ctx, #toast, #lightbox, #pdfModal { display: none !important; }
+    #printArea { display: block !important; font-family: 'Inter', system-ui, sans-serif; color: #0f172a; padding: 0; }
+    .print-kop { border-bottom: 2px solid #0f172a; padding-bottom: 0.75rem; margin-bottom: 1rem; }
+    .print-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.25rem 1rem; font-size: 0.85rem; margin-top: 0.5rem; }
+    .print-entry { border: 1px solid #cbd5e1; border-radius: 0.4rem; padding: 0.65rem 0.8rem; margin-bottom: 0.7rem; page-break-inside: avoid; }
+    .print-entry-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .print-sign { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 2.5rem; page-break-inside: avoid; font-size: 0.85rem; }
+    .print-sign-box { text-align: center; }
+    .print-sign-line { margin-top: 4rem; border-top: 1px solid #475569; padding-top: 0.25rem; }
+    .print-clean-head { border-bottom: 1px solid #cbd5e1; padding-bottom: 0.6rem; margin-bottom: 1rem; }
+    .print-academic { font-family: 'Merriweather', 'Amiri', Georgia, serif; line-height: 1.78; }
+    .print-acad-box { border: 1.5px solid #334155; border-radius: 0.35rem; padding: 0.75rem 0.9rem; margin-bottom: 1.1rem; background: #f8fafc; }
+    .print-box-sec { border: 1px solid #cbd5e1; border-radius: 0.35rem; padding: 0.6rem 0.8rem; margin-top: 1rem; page-break-inside: avoid; }
+    .print-minimal-title { font-size: 1.45rem; font-weight: 700; margin-bottom: 0.9rem; }
+    .print-img-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .print-img-grid img { max-width: 47%; max-height: 240px; object-fit: contain; border: 1px solid #cbd5e1; border-radius: 4px; }
+    #printArea .md-prose th, #printArea .md-prose td { border: 1px solid #94a3b8; }
+    #printArea .md-prose th { background: #f1f5f9; }
+  }
+</style>
+</head>
+<body>
+<div id="app" class="app-shell f-inter">
+
+  <!-- Sidebar (collapsible) -->
+  <div id="sidebarBackdrop" data-sidebar="close" class="sidebar-backdrop"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">
+      <svg style="width:1.75rem;height:1.75rem;color:var(--accent);flex-shrink:0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg>
+      <div class="flex-1">
+        <div style="font-weight:700;line-height:1.2">FiqLog</div>
+        <div class="text-xs muted">Log riset &amp; rencana</div>
+      </div>
+      <button data-sidebar="close" title="Tutup sidebar" class="btn btn-s btn-xs">«</button>
+    </div>
+    <div id="nbBar" style="padding:0.6rem 0.75rem;border-bottom:1px solid var(--border)"></div>
+    <nav class="sidebar-nav" id="nav"></nav>
+    <div class="sidebar-foot">
+      <div class="visual-grid">
+        <button id="btnTheme" data-cycle="theme" class="btn btn-s btn-xs btn-full" title="Ganti tema baca"></button>
+        <button id="btnBg" data-cycle="bg" class="btn btn-s btn-xs btn-full" title="Ganti pola latar"></button>
+      </div>
+      <button id="btnFont" data-cycle="font" class="btn btn-s btn-xs btn-full" title="Ganti jenis huruf"></button>
+      <div class="visual-row">
+        <div class="seg-group" role="group" aria-label="Zoom ukuran huruf">
+          <button type="button" data-zoom="-2" class="seg-btn" title="Perkecil huruf (-2px)">🔍−</button>
+          <button type="button" data-zoom="reset" id="zoomLabel" class="seg-btn" title="Reset ukuran huruf (16px)">16px</button>
+          <button type="button" data-zoom="2" class="seg-btn" title="Perbesar huruf (+2px)">🔍+</button>
+        </div>
+        <div class="swatch-group" id="accentSwatches" role="group" aria-label="Warna aksen"></div>
+      </div>
+    </div>
+  </aside>
+  <button id="sidebarOpen" data-sidebar="open" title="Buka sidebar" class="btn btn-s sidebar-open-btn">☰</button>
+
+  <!-- Main -->
+  <main id="main" class="main-area bg-lined">
+    <div id="view" class="view-wrap lined-pad"></div>
+  </main>
+</div>
+
+<div id="ctx" class="ctx-menu hidden"></div>
+<div id="toast" class="toast hidden"></div>
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+  <img id="lightboxImg" src="" alt="Lampiran">
+  <div class="flex gap-2 mt-3" style="color:#fff">
+    <span id="lightboxCap" class="text-sm"></span>
+    <button id="lightboxClose" class="btn btn-s btn-xs" style="color:#fff;border-color:#94a3b8">Tutup (Esc)</button>
+  </div>
+</div>
+<div id="pdfModal" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+<div id="printArea"></div>
+
+<script>
+'use strict';
+
+/* ============ StorageEngine (native IndexedDB, Promise API, v1 compatible) ============ */
+const StorageEngine = (() => {
+  let db;
+  const open = () => new Promise((res, rej) => {
+    const r = indexedDB.open('DailyLogDB', 1);
+    r.onupgradeneeded = () => {
+      const d = r.result;
+      if (!d.objectStoreNames.contains('logs')) d.createObjectStore('logs', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('todos')) {
+        const s = d.createObjectStore('todos', { keyPath: 'id' });
+        s.createIndex('status', 'is_completed');
+        s.createIndex('log_id', 'log_id');
+      }
+      if (!d.objectStoreNames.contains('settings')) d.createObjectStore('settings', { keyPath: 'key' });
+    };
+    r.onsuccess = () => { db = r.result; res(db); };
+    r.onerror = () => rej(r.error);
+  });
+  const req = (store, mode, fn) => new Promise((res, rej) => {
+    const tx = db.transaction(store, mode);
+    const rq = fn(tx.objectStore(store));
+    tx.oncomplete = () => res(rq && rq.result);
+    tx.onerror = tx.onabort = () => rej(tx.error);
+  });
+  return {
+    open,
+    getAll: s => req(s, 'readonly', o => o.getAll()),
+    getById: (s, id) => req(s, 'readonly', o => o.get(id)),
+    put: (s, v) => req(s, 'readwrite', o => o.put(v)),
+    delete: (s, id) => req(s, 'readwrite', o => o.delete(id)),
+    clear: s => req(s, 'readwrite', o => o.clear()),
+    multiPut(items) {
+      return new Promise((res, rej) => {
+        const names = [...new Set(items.map(i => i.store))];
+        const tx = db.transaction(names, 'readwrite');
+        items.forEach(i => tx.objectStore(i.store).put(i.value));
+        tx.oncomplete = res;
+        tx.onerror = tx.onabort = () => rej(tx.error);
+      });
+    }
+  };
+})();
+
+/* ============ Helpers ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = p => `${p}_${Date.now()}${Math.floor(Math.random() * 1000)}`;
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const nowTime = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const shiftDate = (iso, deltaDays) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(y, m - 1, d + deltaDays);
+  return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+};
+
+function toast(m) {
+  const t = $('#toast');
+  if (!t) return;
+  t.textContent = m;
+  t.classList.remove('hidden');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => t.classList.add('hidden'), 2400);
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const a = document.createElement('textarea');
+    a.value = text;
+    document.body.appendChild(a);
+    a.select();
+    document.execCommand('copy');
+    a.remove();
+  }
+  toast('Disalin ke clipboard');
+}
+
+function normalizeUrl(raw) {
+  const u = String(raw || '').trim();
+  if (!u) return '';
+  if (/^https?:\/\//i.test(u)) return u;
+  const doi = u.replace(/^doi:\s*/i, '');
+  if (/^10\.\d{4,9}\/[-._;()/:A-Z0-9]+$/i.test(doi)) return `https://doi.org/${doi}`;
+  return '';
+}
+
+function wordStats(str) {
+  const s = String(str || '');
+  const trimmed = s.trim();
+  return { words: trimmed ? trimmed.split(/\s+/).length : 0, chars: s.length };
+}
+
+function parseTags(str) {
+  const tokens = String(str || '').split(/[\s,]+/).map(x => x.replace(/^#+/, '').trim().toLowerCase()).filter(Boolean);
+  return [...new Set(tokens)].slice(0, 12);
+}
+
+function dueBadge(due, is_completed) {
+  if (!due) return '';
+  const t = today();
+  let cls = 'badge-neutral';
+  let label = `📅 ${due}`;
+  if (!is_completed) {
+    if (due < t) { cls = 'badge-over'; label = `⚠️ Terlewat (${due})`; }
+    else if (due === t) { cls = 'badge-today'; label = `⚡ Hari ini (${due})`; }
+    else { cls = 'badge-due'; label = `📅 Tenggat: ${due}`; }
+  }
+  return `<span class="badge ${cls}">${esc(label)}</span>`;
+}
+
+const hasArabic = s => /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(String(s || ''));
+const arAttr = s => `dir="auto"${hasArabic(s) ? ' class="ar-text"' : ''}`;
+
+function highlightHTML(html, query) {
+  const q = String(query || '').trim();
+  if (!q || !html) return html;
+  const escapedQ = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(escapedQ, 'gi');
+  return html.split(/(<[^>]+>)/g).map((part, idx) =>
+    idx % 2 === 1 ? part : part.replace(re, m => `<mark class="hl">${m}</mark>`)
+  ).join('');
+}
+
+function extractHeadings(raw) {
+  const src = String(raw ?? '').replace(/```[\s\S]*?```/g, '');
+  const list = [];
+  src.split('\n').forEach(line => {
+    const m = line.match(/^(#{1,4})\s+(.+)$/);
+    if (m) {
+      list.push({
+        id: `sec-${list.length}`,
+        level: m[1].length,
+        text: m[2].replace(/[*_`~]/g, '').trim()
+      });
+    }
+  });
+  return list;
+}
+
+function htmlToMarkdown(html) {
+  if (!html) return '';
+  let doc;
+  try {
+    if (typeof DOMParser !== 'undefined') doc = new DOMParser().parseFromString(html, 'text/html');
+  } catch {}
+  if (!doc || !doc.body) {
+    return String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  const walk = (node, listDepth = 0) => {
+    if (node.nodeType === 3) return node.nodeValue;
+    if (node.nodeType !== 1) return '';
+    const tag = node.tagName.toLowerCase();
+    const children = () => Array.from(node.childNodes).map(c => walk(c, listDepth)).join('');
+    if (tag === 'br') return '\n';
+    if (tag === 'hr') return '\n---\n\n';
+    if (/^h[1-6]$/.test(tag)) return `\n${'#'.repeat(+tag[1])} ${children().trim()}\n\n`;
+    if (tag === 'strong' || tag === 'b') { const t = children().trim(); return t ? `**${t}**` : ''; }
+    if (tag === 'em' || tag === 'i') { const t = children().trim(); return t ? `*${t}*` : ''; }
+    if (tag === 'del' || tag === 's') { const t = children().trim(); return t ? `~~${t}~~` : ''; }
+    if (tag === 'code') {
+      if (node.parentElement && node.parentElement.tagName.toLowerCase() === 'pre') return node.textContent;
+      const t = node.textContent.trim();
+      return t ? `\`${t}\`` : '';
+    }
+    if (tag === 'pre') return `\n\`\`\`\n${node.textContent.replace(/\n$/, '')}\n\`\`\`\n\n`;
+    if (tag === 'blockquote') return '\n' + children().trim().split('\n').map(l => `> ${l}`).join('\n') + '\n\n';
+    if (tag === 'a') {
+      const href = node.getAttribute('href') || '';
+      const txt = children().trim() || href;
+      return /^https?:\/\//i.test(href) ? `[${txt}](${href})` : txt;
+    }
+    if (tag === 'ul' || tag === 'ol') {
+      let idx = 1;
+      const lines = Array.from(node.children).filter(c => c.tagName.toLowerCase() === 'li').map(li => {
+        const indent = '  '.repeat(listDepth);
+        const prefix = tag === 'ol' ? `${idx++}. ` : '- ';
+        const inner = Array.from(li.childNodes).map(c => {
+          const ct = c.nodeType === 1 ? c.tagName.toLowerCase() : '';
+          if (ct === 'ul' || ct === 'ol') return '\n' + walk(c, listDepth + 1).replace(/\n+$/, '');
+          return walk(c, listDepth);
+        }).join('').trim();
+        return `${indent}${prefix}${inner}`;
+      });
+      return (listDepth ? '' : '\n') + lines.join('\n') + (listDepth ? '' : '\n\n');
+    }
+    if (tag === 'table') {
+      const rows = Array.from(node.querySelectorAll('tr')).map(tr =>
+        Array.from(tr.children).map(td => walk(td, listDepth).replace(/\n+/g, ' ').replace(/\|/g, '\\|').trim())
+      ).filter(r => r.length);
+      if (!rows.length) return '';
+      const cols = Math.max(...rows.map(r => r.length));
+      const padRow = r => '| ' + Array.from({ length: cols }, (_, i) => r[i] || '').join(' | ') + ' |';
+      const sep = '| ' + Array.from({ length: cols }, () => '---').join(' | ') + ' |';
+      return '\n' + [padRow(rows[0]), sep, ...rows.slice(1).map(padRow)].join('\n') + '\n\n';
+    }
+    if (tag === 'p' || tag === 'div' || tag === 'section' || tag === 'article') {
+      const t = children().trim();
+      return t ? `${t}\n\n` : '';
+    }
+    return children();
+  };
+  return walk(doc.body).replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/* ============ Safe Markdown Renderer (XSS-Proof, GFM Tables, Nested Lists & Arabic RTL) ============ */
+function renderMarkdown(raw, opts = {}) {
+  const src = String(raw ?? '');
+  if (!src.trim()) return '';
+  const codeBlocks = [];
+  const inlineCodes = [];
+
+  let text = src.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, _lang, code) => {
+    const idx = codeBlocks.length;
+    codeBlocks.push(`<pre><code>${esc(code.replace(/\n$/, ''))}</code></pre>`);
+    return `\u0000CB${idx}\u0000`;
+  });
+
+  text = esc(text);
+
+  text = text.replace(/`([^`\n]+)`/g, (_, code) => {
+    const idx = inlineCodes.length;
+    inlineCodes.push(`<code>${code}</code>`);
+    return `\u0000IC${idx}\u0000`;
+  });
+
+  const formatInline = line => {
+    let s = line;
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, lbl, url) =>
+      `<a href="${url}" target="_blank" rel="noopener noreferrer">${lbl}</a>`
+    );
+    s = s.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+)/g, (_, pre, url) =>
+      `${pre}<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`
+    );
+    s = s.replace(/(^|[\s(])(doi:\s*(10\.\d{4,9}\/[-._;()/:A-Z0-9]+))/gi, (_, pre, full, doi) =>
+      `${pre}<a href="https://doi.org/${doi}" target="_blank" rel="noopener noreferrer">${full}</a>`
+    );
+    s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+    s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+    return s;
+  };
+
+  const splitTableRow = row => {
+    let r = row.trim();
+    if (r.startsWith('|')) r = r.slice(1);
+    if (r.endsWith('|')) r = r.slice(0, -1);
+    return r.split('|').map(c => c.trim());
+  };
+  const isSepRow = row => /^\s*\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$/.test(row) || /^\s*\|?\s*:?-{3,}:?\s*\|?\s*$/.test(row) && row.includes('|');
+
+  const lines = text.split('\n');
+  const out = [];
+  const listStack = []; // [{ type: 'ul'|'ol', indent: number }]
+  let para = [];
+  let hIdx = 0;
+
+  const flushPara = () => {
+    if (para.length) {
+      const joined = para.join('\n');
+      out.push(`<p ${arAttr(joined)}>${para.map(formatInline).join('<br>')}</p>`);
+      para = [];
+    }
+  };
+  const closeLists = (targetIndent = -1) => {
+    while (listStack.length && listStack[listStack.length - 1].indent > targetIndent) {
+      const top = listStack.pop();
+      out.push(`</${top.type}>`);
+    }
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trimmed = line.trim();
+    const cbMatch = trimmed.match(/^\u0000CB(\d+)\u0000$/);
+    if (cbMatch) {
+      flushPara(); closeLists();
+      out.push(codeBlocks[+cbMatch[1]]);
+      continue;
+    }
+    if (!trimmed) {
+      flushPara(); closeLists();
+      continue;
+    }
+    if (/^(\*{3,}|-{3,}|_{3,})$/.test(trimmed)) {
+      flushPara(); closeLists();
+      out.push('<hr>');
+      continue;
+    }
+    // GFM Table
+    if (trimmed.includes('|') && i + 1 < lines.length && isSepRow(lines[i + 1])) {
+      flushPara(); closeLists();
+      const headers = splitTableRow(line);
+      const aligns = splitTableRow(lines[i + 1]).map(s =>
+        s.startsWith(':') && s.endsWith(':') ? 'center' : s.endsWith(':') ? 'right' : s.startsWith(':') ? 'left' : ''
+      );
+      let tbl = `<div class="table-wrap"><table><thead><tr>${headers.map((h, ci) =>
+        `<th ${arAttr(h)}${aligns[ci] ? ` style="text-align:${aligns[ci]}"` : ''}>${formatInline(h)}</th>`
+      ).join('')}</tr></thead><tbody>`;
+      i += 2;
+      while (i < lines.length && lines[i].trim() && lines[i].includes('|')) {
+        const cells = splitTableRow(lines[i]);
+        tbl += `<tr>${headers.map((_, ci) => {
+          const val = cells[ci] || '';
+          return `<td ${arAttr(val)}${aligns[ci] ? ` style="text-align:${aligns[ci]}"` : ''}>${formatInline(val)}</td>`;
+        }).join('')}</tr>`;
+        i++;
+      }
+      i--;
+      tbl += '</tbody></table></div>';
+      out.push(tbl);
+      continue;
+    }
+    const hMatch = line.match(/^(#{1,6})\s+(.+)$/);
+    if (hMatch) {
+      flushPara(); closeLists();
+      const lvl = hMatch[1].length;
+      const idAttr = opts.withIds && lvl <= 4 ? ` id="sec-${hIdx++}"` : '';
+      out.push(`<h${lvl}${idAttr} ${arAttr(hMatch[2])}>${formatInline(hMatch[2])}</h${lvl}>`);
+      continue;
+    }
+    const bqMatch = line.match(/^&gt;\s?(.*)$/);
+    if (bqMatch) {
+      flushPara(); closeLists();
+      const bqLines = [bqMatch[1]];
+      while (i + 1 < lines.length) {
+        const nm = lines[i + 1].match(/^&gt;\s?(.*)$/);
+        if (!nm) break;
+        bqLines.push(nm[1]);
+        i++;
+      }
+      const bqTxt = bqLines.join('\n');
+      out.push(`<blockquote ${arAttr(bqTxt)}>${bqLines.map(formatInline).join('<br>')}</blockquote>`);
+      continue;
+    }
+    const listMatch = line.match(/^(\s*)([-*]|\d+\.)\s+(.+)$/);
+    if (listMatch) {
+      flushPara();
+      const indent = listMatch[1].replace(/\t/g, '  ').length >= 2 ? 1 : 0;
+      const type = /^\d+\.$/.test(listMatch[2]) ? 'ol' : 'ul';
+      if (!listStack.length || indent > listStack[listStack.length - 1].indent) {
+        out.push(`<${type}>`);
+        listStack.push({ type, indent });
+      } else {
+        closeLists(indent);
+        if (!listStack.length || listStack[listStack.length - 1].type !== type) {
+          if (listStack.length) { out.push(`</${listStack.pop().type}>`); }
+          out.push(`<${type}>`);
+          listStack.push({ type, indent });
+        }
+      }
+      out.push(`<li ${arAttr(listMatch[3])}>${formatInline(listMatch[3])}</li>`);
+      continue;
+    }
+    closeLists();
+    para.push(line);
+  }
+  flushPara();
+  closeLists();
+
+  let html = out.join('');
+  html = html.replace(/\u0000CB(\d+)\u0000/g, (_, i) => codeBlocks[+i]);
+  html = html.replace(/\u0000IC(\d+)\u0000/g, (_, i) => inlineCodes[+i]);
+  return html;
+}
+
+/* ============ Constants & State ============ */
+const PRESETS = ['Bimbingan', 'Wawancara / Lapangan', 'Studi Pustaka', 'Analisis Data', 'Draf / Revisi'];
+const THEMES = [
+  { id: 'light', label: '☀ Terang', dark: false, meta: '#4f46e5' },
+  { id: 'sepia', label: '📜 Sepia', dark: false, meta: '#FBF7EF' },
+  { id: 'sage', label: '🌿 Sage', dark: false, meta: '#F2F6F3' },
+  { id: 'dark', label: '☾ Gelap', dark: true, meta: '#0F172A' },
+  { id: 'oled', label: '🌑 OLED', dark: true, meta: '#000000' }
+];
+const BACKGROUNDS = [
+  ['lined', '▤ Margin'],
+  ['ruled', '≡ Garis'],
+  ['dots', '⠿ Titik'],
+  ['grid', '▦ Kotak'],
+  ['clean', '▢ Polos']
+];
+const FONTS = [
+  ['inter', 'Inter'],
+  ['montserrat', 'Montserrat Tebal'],
+  ['atkinson', 'Atkinson Baca'],
+  ['merriweather', 'Merriweather'],
+  ['jetbrains', 'JetBrains Mono']
+];
+const FONT_PX_MIN = 12, FONT_PX_MAX = 26, FONT_PX_DEF = 16;
+function resolveFontPx(p = {}) {
+  if (typeof p.fontPx === 'number' && !Number.isNaN(p.fontPx)) {
+    return Math.max(FONT_PX_MIN, Math.min(FONT_PX_MAX, Math.round(p.fontPx)));
+  }
+  if (p.fontSize === 'sm') return 14;
+  if (p.fontSize === 'lg') return 18;
+  return FONT_PX_DEF;
+}
+const ACCENTS = [
+  ['indigo', 'Indigo', '#4f46e5'],
+  ['emerald', 'Emerald', '#059669'],
+  ['amber', 'Amber', '#d97706'],
+  ['rose', 'Rose', '#e11d48'],
+  ['terracotta', 'Terracotta', '#c2410c']
+];
+const CAT_HUES = [235, 152, 36, 278, 342, 195];
+function catBadgeStyle(name) {
+  if (!name) return '';
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  const hue = CAT_HUES[h % CAT_HUES.length];
+  const isDark = (THEMES.find(t => t.id === S.prefs.theme) || THEMES[0]).dark;
+  return isDark
+    ? `background:hsla(${hue},60%,45%,0.22);color:hsl(${hue},85%,78%);border:1px solid hsla(${hue},60%,55%,0.35)`
+    : `background:hsl(${hue},85%,94%);color:hsl(${hue},65%,32%);border:1px solid hsl(${hue},60%,84%)`;
+}
+const NOTE_TEMPLATES = [
+  { id: 'kosong', label: '📄 Kosong', cat: '', title: '', content: '' },
+  {
+    id: 'rencana', label: '🎯 Rencana Mendatang', cat: '', title: 'Rencana: ',
+    content: '## Target Utama\n- \n\n## Prioritas Tahapan (Milestone)\n1. \n2. \n\n## Jadwal & Tenggat\n- \n\n## Potensi Kendala & Mitigasi\n- ',
+    addTodo: true
+  },
+  {
+    id: 'bimbingan', label: '👨‍🏫 Catatan Bimbingan', cat: 'Bimbingan', title: 'Bimbingan ',
+    content: '## Pokok Bahasan\n- \n\n## Masukan & Revisi Pembimbing\n- \n\n## Kesepakatan Tindak Lanjut\n- '
+  },
+  {
+    id: 'jurnal', label: '📖 Review Jurnal / Kitab', cat: 'Studi Pustaka', title: 'Review: ',
+    content: '## Identitas Sumber\n- Penulis / Mushannif: \n- Tahun / Penerbit: \n\n## Rumusan Masalah & Argumen Utama\n- \n\n## Kutipan Kunci / Ibarat\n> \n\n## Analisis & Relevansi Riset\n- '
+  },
+  {
+    id: 'lapangan', label: '🎙️ Catatan Lapangan', cat: 'Wawancara / Lapangan', title: 'Lapangan: ',
+    content: '## Lokasi & Informan\n- \n\n## Temuan Observasi / Wawancara\n- \n\n## Catatan Refleksi\n- '
+  },
+  {
+    id: 'ai', label: '🤖 Ringkasan Output AI', cat: '', title: 'Ringkasan AI: ',
+    content: '## Topik / Prompt Kunci\n- \n\n## Poin Ringkasan Utama\n\n\n## Verifikasi & Catatan Kritis\n- '
+  }
+];
+const PDF_STYLES = [
+  { id: 'clean', label: 'Dokumen Bersih', desc: 'Judul + baris metadata tipis, isi rapi, dan tindak lanjut di bawah.' },
+  { id: 'academic', label: 'Lembar Riset / Akademik', desc: 'Kop metadata berbingkai, font buku serif lega untuk anotasi kertas A4.' },
+  { id: 'minimal', label: 'Minimalis Murni', desc: 'Hanya Judul & Isi Catatan (tanpa tanggal, kategori, tag, atau daftar tugas).' }
+];
+const DRAFT_LS_KEY = 'fiqlog_draft_v2';
+
+const newDraft = () => ({
+  notebook: S?.nbFilter || 'Utama',
+  category: '', tagsText: '', pinned: false,
+  items: [], refs: [], attachments: [],
+  vals: null, editId: null, origIds: []
+});
+
+const S = {
+  logs: [], todos: [], cats: [...PRESETS], notebooks: ['Utama'],
+  prefs: {
+    theme: 'light', font: 'inter', background: 'lined', fontPx: FONT_PX_DEF, accent: 'indigo',
+    pdfStyle: 'clean', pdfImages: true,
+    reportMeta: { researcher: '', title: '', supervisor: '', includeTodos: true, includeStats: true }
+  },
+  tab: 'logs', formOpen: false, previewMode: false, readLogId: null,
+  nbFilter: '', search: '', catFilter: '', tagFilter: '',
+  todoFilter: 'all', editTodo: null, pdfTargetId: null,
+  expandedLogs: new Set(),
+  draft: null, draftRestored: false, reportText: ''
+};
+S.draft = newDraft();
+
+const logNotebook = l => l.notebook || 'Utama';
+const allNotebooks = () => [...new Set(['Utama', ...S.notebooks, ...S.logs.map(l => l.notebook).filter(Boolean)])];
+const allCats = () => [...new Set([...S.cats, ...S.logs.map(l => l.category).filter(Boolean)])];
+const allTags = () => {
+  const set = new Set();
+  S.logs.forEach(l => (l.tags || []).forEach(t => set.add(t)));
+  return [...set].sort();
+};
+
+/* ============ ID-Based Todo Resolution (Backward-Compatible) ============ */
+function resolveLogTodos(log, todos = S.todos) {
+  const byId = new Map(todos.map(t => [t.id, t]));
+  const logTodos = todos.filter(t => t.log_id === log.id);
+  const used = new Set();
+  const ids = Array.isArray(log.action_item_ids) ? log.action_item_ids : [];
+
+  return (log.action_items || []).map((text, idx) => {
+    const id = ids[idx];
+    if (id && byId.has(id) && !used.has(id)) {
+      used.add(id);
+      return { text, todo: byId.get(id) };
+    }
+    const fallback = logTodos.find(t => t.task === text && !used.has(t.id));
+    if (fallback) {
+      used.add(fallback.id);
+      return { text, todo: fallback };
+    }
+    return { text, todo: null };
+  });
+}
+
+/* ============ Analytics & Heatmap Helpers ============ */
+function computeStats(logs = S.logs, todos = S.todos, refToday = today()) {
+  const dateCounts = new Map();
+  const catCounts = new Map();
+  const tagCounts = new Map();
+  let totalAttachments = 0;
+  let totalRefs = 0;
+
+  for (const l of logs) {
+    if (l.date) dateCounts.set(l.date, (dateCounts.get(l.date) || 0) + 1);
+    const cat = l.category || 'Tanpa Kategori';
+    catCounts.set(cat, (catCounts.get(cat) || 0) + 1);
+    (l.tags || []).forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1));
+    totalAttachments += (l.attachments || []).length;
+    totalRefs += (l.refs || []).length;
+  }
+
+  const activeDays = dateCounts.size;
+  let currentStreak = 0;
+  let cursor = dateCounts.has(refToday) ? refToday : shiftDate(refToday, -1);
+  while (dateCounts.has(cursor)) {
+    currentStreak++;
+    cursor = shiftDate(cursor, -1);
+  }
+
+  const sortedDates = [...dateCounts.keys()].sort();
+  let longestStreak = 0;
+  let run = 0;
+  for (let i = 0; i < sortedDates.length; i++) {
+    if (i === 0 || shiftDate(sortedDates[i - 1], 1) === sortedDates[i]) run++;
+    else run = 1;
+    if (run > longestStreak) longestStreak = run;
+  }
+
+  const todoTotal = todos.length;
+  const todoDone = todos.filter(t => t.is_completed).length;
+  const todoOverdue = todos.filter(t => !t.is_completed && t.due_date && t.due_date < refToday).length;
+  const completionPct = todoTotal ? Math.round((todoDone / todoTotal) * 100) : 0;
+
+  return {
+    totalLogs: logs.length,
+    activeDays,
+    currentStreak,
+    longestStreak,
+    todoTotal,
+    todoDone,
+    todoOverdue,
+    completionPct,
+    totalAttachments,
+    totalRefs,
+    dateCounts,
+    categoryCounts: [...catCounts.entries()].sort((a, b) => b[1] - a[1]),
+    tagCounts: [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
+  };
+}
+
+function buildHeatmapData(logs = S.logs, weeks = 18, refToday = today()) {
+  const counts = new Map();
+  logs.forEach(l => { if (l.date) counts.set(l.date, (counts.get(l.date) || 0) + 1); });
+  const totalDays = weeks * 7;
+  const cells = [];
+  for (let i = totalDays - 1; i >= 0; i--) {
+    const date = shiftDate(refToday, -i);
+    const count = counts.get(date) || 0;
+    const level = count === 0 ? 0 : count === 1 ? 1 : count === 2 ? 2 : count <= 4 ? 3 : 4;
+    cells.push({ date, count, level });
+  }
+  return cells;
+}
+
+/* ============ Data Load / Save & Auto-Save Draft ============ */
+async function load() {
+  S.logs = (await StorageEngine.getAll('logs')).sort((a, b) =>
+    (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')) || (b.created_at || 0) - (a.created_at || 0)
+  );
+  S.todos = (await StorageEngine.getAll('todos')).sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+  if (!S.prefsLoaded) {
+    const p = await StorageEngine.getById('settings', 'user_preferences');
+    if (p && p.value) {
+      S.prefs = {
+        ...S.prefs,
+        ...p.value,
+        reportMeta: { ...S.prefs.reportMeta, ...(p.value.reportMeta || {}) }
+      };
+    }
+    if (S.prefs.sidebar === undefined) S.prefs.sidebar = innerWidth >= 768;
+    const savedDraft = await loadSavedDraft();
+    if (savedDraft) {
+      S.draft = { ...newDraft(), ...savedDraft };
+      S.formOpen = !!savedDraft.formOpen;
+      S.draftRestored = S.formOpen;
+    }
+    S.prefsLoaded = true;
+  }
+  const c = await StorageEngine.getById('settings', 'categories');
+  if (c && Array.isArray(c.value)) S.cats = c.value;
+  const nb = await StorageEngine.getById('settings', 'notebooks');
+  if (nb && Array.isArray(nb.value) && nb.value.length) S.notebooks = nb.value;
+}
+
+const savePrefs = () => StorageEngine.put('settings', { key: 'user_preferences', value: S.prefs });
+const saveCats = () => StorageEngine.put('settings', { key: 'categories', value: S.cats });
+const saveNotebooks = () => StorageEngine.put('settings', { key: 'notebooks', value: S.notebooks });
+
+async function loadSavedDraft() {
+  try {
+    const rec = await StorageEngine.getById('settings', 'log_draft');
+    if (rec && rec.value && rec.value.formOpen) return rec.value;
+  } catch {}
+  try {
+    const raw = localStorage.getItem(DRAFT_LS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.formOpen) return parsed;
+    }
+  } catch {}
+  return null;
+}
+
+let draftTimer = null;
+function scheduleDraftSave() {
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(persistDraftNow, 300);
+}
+
+async function persistDraftNow() {
+  if (!S.formOpen) return;
+  syncFormToDraft();
+  const payload = { ...S.draft, formOpen: true, saved_at: Date.now() };
+  try { localStorage.setItem(DRAFT_LS_KEY, JSON.stringify(payload)); } catch {}
+  try { await StorageEngine.put('settings', { key: 'log_draft', value: payload }); } catch {}
+}
+
+async function clearDraftStorage() {
+  clearTimeout(draftTimer);
+  S.draftRestored = false;
+  try { localStorage.removeItem(DRAFT_LS_KEY); } catch {}
+  try { await StorageEngine.delete('settings', 'log_draft'); } catch {}
+}
+
+/* ============ Preferences / Chrome ============ */
+function applyPrefs() {
+  const P = S.prefs;
+  const th = THEMES.find(t => t.id === P.theme) || THEMES[0];
+  const bg = BACKGROUNDS.find(b => b[0] === P.background) || BACKGROUNDS[0];
+  const fn = FONTS.find(f => f[0] === P.font) || FONTS[0];
+  const px = resolveFontPx(P);
+  const ac = ACCENTS.find(a => a[0] === P.accent) || ACCENTS[0];
+
+  const root = document.documentElement;
+  root.classList.toggle('dark', th.dark);
+  root.classList.toggle('theme-sepia', th.id === 'sepia');
+  root.classList.toggle('theme-sage', th.id === 'sage');
+  root.classList.toggle('theme-oled', th.id === 'oled');
+  root.dataset.accent = ac[0];
+  root.style.setProperty('--prose-size', `${px}px`);
+  root.style.setProperty('--editor-size', `${px}px`);
+
+  const metaTheme = $('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.content = th.id === 'light' ? ac[2] : th.meta;
+
+  $('#app').className = `app-shell f-${fn[0]}`;
+  $('#main').className = `main-area bg-${bg[0]}`;
+  const open = !!P.sidebar;
+  const isFocus = S.tab === 'logs' && (S.formOpen || !!S.readLogId);
+  $('#view').className = `view-wrap ${bg[0] === 'lined' ? 'lined-pad' : ''} ${isFocus ? 'editor-wide' : ''} ${!open ? 'sb-closed' : ''}`.trim();
+
+  $('#btnTheme').textContent = th.label;
+  $('#btnBg').textContent = bg[1];
+  $('#btnFont').textContent = `Aa ${fn[1]}`;
+  $('#btnFont').className = `btn btn-s btn-xs btn-full f-${fn[0]}`;
+
+  const zl = $('#zoomLabel');
+  if (zl) zl.textContent = `${px}px`;
+  const zOut = $('[data-zoom="-2"]'), zIn = $('[data-zoom="2"]');
+  if (zOut) zOut.disabled = px <= FONT_PX_MIN;
+  if (zIn) zIn.disabled = px >= FONT_PX_MAX;
+
+  const sw = $('#accentSwatches');
+  if (sw) {
+    sw.innerHTML = ACCENTS.map(([id, label, hex]) =>
+      `<button type="button" data-accent-pick="${id}" class="swatch ${ac[0] === id ? 'active' : ''}" style="background:${hex}" title="Aksen ${label}"></button>`
+    ).join('');
+  }
+
+  $('#sidebar').classList.toggle('hidden', !open);
+  $('#sidebarBackdrop').classList.toggle('hidden', !open);
+  $('#sidebarOpen').classList.toggle('hidden', open);
+}
+
+function renderNotebooks() {
+  const bar = $('#nbBar');
+  if (!bar) return;
+  const nbs = allNotebooks();
+  const canEdit = S.nbFilter && S.nbFilter !== 'Utama';
+  bar.innerHTML = `
+    <div class="text-xs muted mb-1">Ruang Kerja / Notebook</div>
+    <div class="flex gap-1 items-center">
+      <select id="nbSelect" class="inp inp-sm flex-1" title="Pilih ruang kerja">
+        <option value="">📚 Semua (${S.logs.length})</option>
+        ${nbs.map(n => `<option value="${esc(n)}" ${S.nbFilter === n ? 'selected' : ''}>📓 ${esc(n)}</option>`).join('')}
+      </select>
+      <button type="button" id="nbAdd" class="btn btn-s btn-xs" title="Tambah notebook">+</button>
+      ${canEdit ? `<button type="button" id="nbRename" class="btn btn-s btn-xs" title="Ganti nama">✎</button><button type="button" id="nbDel" class="btn btn-d btn-xs" title="Hapus notebook">✕</button>` : ''}
+    </div>`;
+}
+
+function renderNav() {
+  const active = S.todos.filter(t => !t.is_completed).length;
+  const items = [
+    ['logs', 'Log Aktivitas', S.logs.length, 'M9 12h6M9 16h6M7 3h7l5 5v13H7z'],
+    ['todos', 'Daftar Rencana', active, 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'],
+    ['stats', 'Statistik & Progres', '', 'M4 19h16M7 16V9m5 7V5m5 11v-4'],
+    ['backup', 'Ekspor & Cadangan', '', 'M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3']
+  ];
+  $('#nav').innerHTML = items.map(([k, label, n, path]) => `
+    <button data-tab="${k}" class="nav-btn ${S.tab === k ? 'active' : ''}">
+      <svg style="width:1.2rem;height:1.2rem;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="${path}"/></svg>
+      <span class="flex-1">${label}</span>
+      ${n !== '' ? `<span class="nav-badge">${n}</span>` : ''}
+    </button>`).join('');
+}
+
+$('#nav').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]');
+  if (!b) return;
+  S.tab = b.dataset.tab;
+  if (innerWidth < 768) S.prefs.sidebar = false;
+  render();
+});
+
+/* ============ Markdown Export ============ */
+function logToMarkdown(l) {
+  const tags = (l.tags || []).length ? ' · ' + l.tags.map(t => `#${t}`).join(' ') : '';
+  const pin = l.pinned ? '📌 ' : '';
+  let md = `### ${pin}${l.title}\n**${l.date} ${l.time}** · _${l.category || 'Tanpa kategori'}_${tags}\n\n${l.content || ''}\n`;
+  const resolved = resolveLogTodos(l);
+  if (resolved.length) {
+    md += `\n**Langkah Selanjutnya:**\n` + resolved.map(({ text, todo }) => {
+      const mark = todo && todo.is_completed ? 'x' : ' ';
+      const due = todo && todo.due_date ? ` (Tenggat: ${todo.due_date})` : '';
+      return `- [${mark}] ${text}${due}`;
+    }).join('\n') + '\n';
+  }
+  if ((l.refs || []).length) {
+    md += `\n**Referensi:**\n` + l.refs.map(r => `- [${r.title || r.url}](${r.url})`).join('\n') + '\n';
+  }
+  return md;
+}
+
+/* ============ Views ============ */
+function autoGrowEditor() {
+  const ta = $('#f_content');
+  if (!ta || ta.classList.contains('hidden')) return;
+  ta.style.height = 'auto';
+  ta.style.height = Math.max(ta.scrollHeight + 4, 380) + 'px';
+}
+
+function render() {
+  renderNotebooks();
+  renderNav();
+  applyPrefs();
+  const v = $('#view');
+  if (S.tab === 'logs') v.innerHTML = viewLogs();
+  else if (S.tab === 'todos') v.innerHTML = viewTodos();
+  else if (S.tab === 'stats') v.innerHTML = viewStats();
+  else v.innerHTML = viewBackup();
+  if (S.tab === 'logs' && S.formOpen) autoGrowEditor();
+  v.classList.add('fade-in');
+  setTimeout(() => v.classList.remove('fade-in'), 220);
+}
+
+const h1 = t => `<h1 class="h1">${t}</h1>`;
+const empty = (icon, t, s) => `<div class="card card-dashed"><div style="font-size:2.2rem;margin-bottom:0.4rem">${icon}</div><div style="font-weight:600">${t}</div><div class="text-sm muted">${s}</div></div>`;
+
+/* ---- Logs View, Reader & Form ---- */
+function formHTML() {
+  const cats = [...new Set([...allCats(), ...(S.draft.category ? [S.draft.category] : [])])];
+  const nbs = [...new Set([...allNotebooks(), ...(S.draft.notebook ? [S.draft.notebook] : [])])];
+  const activeNb = S.draft.notebook || S.nbFilter || 'Utama';
+  const v = S.draft.vals || { date: today(), time: nowTime(), title: '', content: '' };
+  const isEdit = !!S.draft.editId;
+  const ws = wordStats(v.content);
+  return `
+  <form id="logForm" class="card space-y-3 mb-6" autocomplete="off">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="text-sm" style="font-weight:700;color:var(--accent)">
+        ${isEdit ? '✎ Mode Fokus Edit Catatan' : '＋ Mode Fokus Catat Progres Baru'}
+      </div>
+      <div class="flex items-center gap-2">
+        ${S.draftRestored ? '<span class="badge badge-today">Draft dipulihkan</span>' : ''}
+        <button type="button" id="clearDraftBtn" class="btn btn-xs btn-s">Bersihkan Draft</button>
+        <button type="submit" class="btn btn-xs btn-p">${isEdit ? 'Simpan Perubahan' : 'Simpan Log'}</button>
+      </div>
+    </div>
+    ${!isEdit ? `
+    <div>
+      <div class="text-xs muted mb-1">Templat Cepat</div>
+      <div class="flex flex-wrap gap-1">
+        ${NOTE_TEMPLATES.map(tp => `<button type="button" data-tpl="${esc(tp.id)}" class="chip">${tp.label}</button>`).join('')}
+      </div>
+    </div>` : ''}
+    <div class="grid-2">
+      <label class="text-sm">Tanggal<input type="date" id="f_date" class="inp mt-1" value="${esc(v.date)}" required></label>
+      <label class="text-sm">Jam<input type="time" id="f_time" class="inp mt-1" value="${esc(v.time)}" required></label>
+    </div>
+    <div class="flex items-end gap-2 flex-wrap">
+      <label class="text-sm flex-1" style="min-width:200px">Judul Progres<input id="f_title" dir="auto" class="inp mt-1" placeholder="mis. Wawancara informan 1" maxlength="200" value="${esc(v.title)}"></label>
+      <label class="text-sm" style="min-width:130px">Notebook
+        <select id="f_notebook" class="inp mt-1">
+          ${nbs.map(n => `<option value="${esc(n)}" ${activeNb === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}
+        </select>
+      </label>
+      <button type="button" id="togglePinDraft" class="btn btn-s ${S.draft.pinned ? 'chip-active' : ''}" title="Sematkan di paling atas">📌 ${S.draft.pinned ? 'Disematkan' : 'Sematkan'}</button>
+    </div>
+    <div>
+      <div class="text-sm mb-1">Kategori <span class="text-xs muted">(klik kanan / tekan lama untuk ganti nama / hapus)</span></div>
+      <div class="flex flex-wrap gap-2 items-center">
+        ${cats.map(c => `<button type="button" data-cat="${esc(c)}" data-ctx="cat:${esc(c)}" class="chip ${S.draft.category === c ? 'chip-active' : ''}">${esc(c)}</button>`).join('')}
+        <button type="button" data-addcat-form class="chip chip-add">+ Tambah</button>
+      </div>
+    </div>
+    <label class="text-sm" style="display:block">Tag <span class="text-xs muted">(pisahkan spasi/koma, mis. bab2, revisi-mayor)</span>
+      <input id="f_tags" class="inp mt-1" placeholder="bab2, literatur, informan-a" value="${esc(S.draft.tagsText || '')}">
+    </label>
+    <div>
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+        <span class="text-sm">Isi Catatan / Temuan Riset <span class="text-xs muted">(mendukung Markdown, URL &amp; DOI)</span></span>
+        <span id="noteStats" class="text-xs muted">${ws.words} kata · ${ws.chars} karakter</span>
+      </div>
+      <div class="md-toolbar">
+        <button type="button" data-md="**teks**" class="btn btn-xs btn-s"><b>B</b></button>
+        <button type="button" data-md="*teks*" class="btn btn-xs btn-s"><i>I</i></button>
+        <button type="button" data-md="\`kode\`" class="btn btn-xs btn-s font-mono">&lt;/&gt;</button>
+        <button type="button" data-md="\n- item" class="btn btn-xs btn-s">• List</button>
+        <button type="button" data-md="> kutipan" class="btn btn-xs btn-s">❝ Quote</button>
+        <button type="button" data-md="[judul](https://)" class="btn btn-xs btn-s">🔗 Link</button>
+        <button type="button" id="togglePreview" class="btn btn-xs ${S.previewMode ? 'btn-p' : 'btn-s'}" style="margin-left:auto">${S.previewMode ? '✎ Edit Teks' : '👁 Pratinjau'}</button>
+      </div>
+      <textarea id="f_content" dir="auto" rows="16" class="inp inp-editor ${S.previewMode ? 'hidden' : ''}" placeholder="Tulis temuan, ringkasan bacaan, teks Arab, atau tempel hasil AI...">${esc(v.content)}</textarea>
+      ${S.previewMode ? `<div class="editor-preview log-body md-prose">${v.content ? renderMarkdown(v.content) : '<span class="muted">Belum ada isi catatan.</span>'}</div>` : ''}
+    </div>
+    <div>
+      <div class="text-sm mb-1">Langkah Selanjutnya <span class="text-xs muted">(opsional isi tenggat waktu)</span></div>
+      <div id="f_items" class="space-y-2">
+        ${S.draft.items.map((it, i) => `
+          <div class="flex flex-wrap gap-2 items-center">
+            <input data-item="${i}" class="inp flex-1" style="min-width:170px" value="${esc(it.text)}" placeholder="Tugas…">
+            <input type="date" data-item-due="${i}" class="inp inp-sm inp-auto" value="${esc(it.due_date || '')}" title="Tenggat waktu">
+            <button type="button" data-rmitem="${i}" class="btn btn-d btn-xs" title="Hapus langkah">✕</button>
+          </div>`).join('')}
+      </div>
+      <button type="button" id="addItem" class="btn btn-s btn-xs mt-2">+ Tambah langkah</button>
+    </div>
+    <div>
+      <div class="text-sm mb-1">Referensi (URL / DOI)</div>
+      <div id="f_refs" class="space-y-2">
+        ${S.draft.refs.map((r, i) => `
+          <div class="flex flex-wrap gap-2 items-center">
+            <input data-ref-title="${i}" class="inp inp-sm flex-1" style="min-width:130px" value="${esc(r.title)}" placeholder="Label (mis. Jurnal A 2025)">
+            <input data-ref-url="${i}" class="inp inp-sm flex-1" style="min-width:170px" value="${esc(r.url)}" placeholder="https://... atau 10.1000/xyz">
+            <button type="button" data-rmref="${i}" class="btn btn-d btn-xs" title="Hapus referensi">✕</button>
+          </div>`).join('')}
+      </div>
+      <button type="button" id="addRef" class="btn btn-s btn-xs mt-2">+ Tambah referensi</button>
+    </div>
+    <div>
+      <div class="text-sm mb-1">Lampiran Gambar <span class="text-xs muted">(dikompres otomatis, tersimpan lokal)</span></div>
+      <input type="file" id="f_attach" accept="image/*" multiple class="text-xs">
+      ${S.draft.attachments.length ? `
+        <div class="thumb-grid">
+          ${S.draft.attachments.map((att, i) => `
+            <div class="thumb-item">
+              <img src="${att.dataUrl}" alt="${esc(att.name)}" data-lightbox="${esc(att.dataUrl)}" data-cap="${esc(att.name)}">
+              <button type="button" data-rmatt="${i}" class="thumb-rm" title="Hapus gambar">✕</button>
+            </div>`).join('')}
+        </div>` : ''}
+    </div>
+    <div class="flex gap-2 justify-end pt-2">
+      <button type="button" id="cancelForm" class="btn btn-s">Batal</button>
+      <button type="submit" class="btn btn-p">${S.draft.editId ? 'Simpan Perubahan' : 'Simpan Log'}</button>
+    </div>
+  </form>`;
+}
+
+function filteredLogs() {
+  const q = S.search.trim().toLowerCase();
+  const filtered = S.logs.filter(l => {
+    if (S.nbFilter && logNotebook(l) !== S.nbFilter) return false;
+    if (S.catFilter && l.category !== S.catFilter) return false;
+    if (S.tagFilter && !(l.tags || []).includes(S.tagFilter)) return false;
+    if (!q) return true;
+    const hay = [
+      l.title, l.content, l.category, logNotebook(l),
+      ...(l.action_items || []),
+      ...(l.tags || []).map(t => `#${t}`),
+      ...(l.refs || []).map(r => `${r.title} ${r.url}`)
+    ].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  return filtered.sort((a, b) => {
+    const pa = a.pinned ? 1 : 0, pb = b.pinned ? 1 : 0;
+    if (pa !== pb) return pb - pa;
+    return (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')) || (b.created_at || 0) - (a.created_at || 0);
+  });
+}
+
+function logCards() {
+  const list = filteredLogs();
+  if (!S.logs.length) return empty('📓', 'Belum ada log', 'Klik “Catat Progres Baru” untuk memulai.');
+  if (!list.length) return empty('🔍', 'Tidak ada hasil', 'Ubah kata kunci, notebook, atau filter kategori.');
+
+  const q = S.search.trim();
+  return list.map(l => {
+    const resolved = resolveLogTodos(l);
+    const isLong = !!(l.content && (l.content.length > 420 || l.content.split('\n').length > 8));
+    const isExpanded = S.expandedLogs.has(l.id);
+    const nb = logNotebook(l);
+    const titleHtml = highlightHTML(esc(l.title), q);
+    const bodyHtml = l.content ? highlightHTML(renderMarkdown(l.content), q) : '';
+    return `
+    <article id="log-${esc(l.id)}" class="card ${l.pinned ? 'card-pinned' : ''} mb-4 fade-in">
+      <div class="log-head flex items-start justify-between gap-2" data-ctx="log:${esc(l.id)}">
+        <div class="flex-1">
+          <div class="text-xs muted flex flex-wrap items-center gap-2">
+            <span>${esc(l.date)} · ${esc(l.time)}</span>
+            ${!S.nbFilter && nb !== 'Utama' ? `<span class="badge badge-neutral">📓 ${esc(nb)}</span>` : ''}
+            ${l.pinned ? '<span class="badge badge-due">📌 Disematkan</span>' : ''}
+          </div>
+          <h3 class="text-lg mt-1 log-title-link" dir="auto" data-readlog="${esc(l.id)}" style="font-weight:700" title="Klik untuk Mode Baca">${titleHtml}</h3>
+        </div>
+        ${l.category ? `<span class="badge badge-cat" style="${catBadgeStyle(l.category)}">${esc(l.category)}</span>` : ''}
+      </div>
+
+      ${(l.tags || []).length ? `
+        <div class="flex flex-wrap gap-1 mt-2">
+          ${l.tags.map(t => `<button type="button" data-tagf="${esc(t)}" class="badge badge-tag ${S.tagFilter === t ? 'chip-active' : ''}">#${esc(t)}</button>`).join('')}
+        </div>` : ''}
+
+      ${l.content ? `
+        <div class="log-body md-prose mt-3 ${isLong && !isExpanded ? 'log-clamp' : ''}">
+          ${bodyHtml}
+          ${isLong && !isExpanded ? '<div class="log-fade"></div>' : ''}
+        </div>
+        ${isLong ? `<button type="button" data-expandlog="${esc(l.id)}" class="btn btn-xs btn-s mt-2">${isExpanded ? '▴ Ringkas tampilan' : '▾ Baca selengkapnya'}</button>` : ''}` : ''}
+
+      ${resolved.length ? `
+        <ul class="mt-3 space-y-1 text-sm" style="list-style:none;padding:0">
+          ${resolved.map(({ text, todo }) => {
+            const done = !!(todo && todo.is_completed);
+            return `
+            <li class="flex items-start gap-2 ${done ? 'todo-done' : ''}">
+              ${todo
+                ? `<input type="checkbox" class="chk" data-toggle="${esc(todo.id)}" ${done ? 'checked' : ''} title="Tandai selesai">`
+                : `<span class="muted">☐</span>`}
+              <div class="flex flex-wrap items-center gap-2 flex-1">
+                <span class="todo-text" dir="auto">${esc(text)}</span>
+                ${todo && todo.due_date ? dueBadge(todo.due_date, done) : ''}
+              </div>
+            </li>`;
+          }).join('')}
+        </ul>` : ''}
+
+      ${(l.refs || []).length ? `
+        <div class="flex flex-wrap gap-2 mt-3">
+          ${l.refs.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="badge badge-jump">🔗 ${esc(r.title || r.url)}</a>`).join('')}
+        </div>` : ''}
+
+      ${(l.attachments || []).length ? `
+        <div class="thumb-grid">
+          ${l.attachments.map(att => `
+            <div class="thumb-item">
+              <img src="${att.dataUrl}" alt="${esc(att.name)}" data-lightbox="${esc(att.dataUrl)}" data-cap="${esc(att.name)}">
+            </div>`).join('')}
+        </div>` : ''}
+
+      <div class="flex flex-wrap gap-2 justify-end mt-3 pt-2" style="border-top:1px solid var(--border-soft)">
+        <button class="btn btn-s btn-xs" data-readlog="${esc(l.id)}" title="Mode Baca Penuh">📖 Baca</button>
+        <button class="btn btn-s btn-xs" data-pinlog="${esc(l.id)}" title="${l.pinned ? 'Lepas sematan' : 'Sematkan'}">${l.pinned ? '📌 Lepas' : '📌 Sematkan'}</button>
+        <button class="btn btn-s btn-xs" data-editlog="${esc(l.id)}">✎ Edit</button>
+        <button class="btn btn-s btn-xs" data-copylog="${esc(l.id)}">⧉ Copy MD</button>
+        <button class="btn btn-s btn-xs" data-pdflog="${esc(l.id)}" title="Simpan catatan ini sebagai PDF">🖨 PDF</button>
+        <button class="btn btn-d btn-xs" data-dellog="${esc(l.id)}">🗑 Hapus</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function viewReader(l) {
+  const toc = extractHeadings(l.content);
+  const ws = wordStats(l.content);
+  const mins = Math.max(1, Math.ceil(ws.words / 180));
+  const resolved = resolveLogTodos(l);
+  const nb = logNotebook(l);
+  return `
+    <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+      <button type="button" id="closeReader" class="btn btn-s btn-xs">← Kembali ke Daftar Log</button>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="btn btn-s btn-xs" data-pinlog="${esc(l.id)}">${l.pinned ? '📌 Lepas' : '📌 Sematkan'}</button>
+        <button type="button" class="btn btn-s btn-xs" data-editlog="${esc(l.id)}">✎ Edit</button>
+        <button type="button" class="btn btn-s btn-xs" data-copylog="${esc(l.id)}">⧉ Copy MD</button>
+        <button type="button" class="btn btn-p btn-xs" data-pdflog="${esc(l.id)}">🖨 Save PDF</button>
+      </div>
+    </div>
+    <article class="card space-y-3">
+      <div class="flex items-start justify-between gap-2 flex-wrap">
+        <div>
+          <div class="text-xs muted flex flex-wrap items-center gap-2">
+            <span>📓 ${esc(nb)}</span>
+            <span>·</span>
+            <span>${esc(l.date)} ${esc(l.time)}</span>
+            <span>·</span>
+            <span>${ws.words} kata (~${mins} mnt baca)</span>
+          </div>
+          <h1 class="h1 mt-1 mb-0" dir="auto">${esc(l.title)}</h1>
+        </div>
+        ${l.category ? `<span class="badge badge-cat" style="${catBadgeStyle(l.category)}">${esc(l.category)}</span>` : ''}
+      </div>
+      ${(l.tags || []).length ? `<div class="flex flex-wrap gap-1">${l.tags.map(t => `<span class="badge badge-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
+      ${toc.length >= 2 ? `
+        <nav class="toc-box" aria-label="Daftar Isi">
+          <div class="text-xs muted mb-1" style="font-weight:700">📑 Daftar Isi Catatan</div>
+          ${toc.map(h => `<button type="button" data-toc="${h.id}" class="toc-link" style="padding-inline-start:${(h.level - 1) * 0.8}rem">${esc(h.text)}</button>`).join('')}
+        </nav>` : ''}
+      ${l.content ? `<div class="log-body md-prose pt-2">${renderMarkdown(l.content, { withIds: true })}</div>` : '<p class="muted text-sm">Catatan ini belum memiliki isi teks.</p>'}
+      ${resolved.length ? `
+        <div class="pt-3" style="border-top:1px solid var(--border-soft)">
+          <div class="text-sm mb-2" style="font-weight:600">Langkah Selanjutnya</div>
+          <ul class="space-y-1 text-sm" style="list-style:none;padding:0">
+            ${resolved.map(({ text, todo }) => {
+              const done = !!(todo && todo.is_completed);
+              return `<li class="flex items-start gap-2 ${done ? 'todo-done' : ''}">
+                ${todo ? `<input type="checkbox" class="chk" data-toggle="${esc(todo.id)}" ${done ? 'checked' : ''}>` : '<span class="muted">☐</span>'}
+                <div class="flex flex-wrap items-center gap-2 flex-1"><span class="todo-text" dir="auto">${esc(text)}</span>${todo && todo.due_date ? dueBadge(todo.due_date, done) : ''}</div>
+              </li>`;
+            }).join('')}
+          </ul>
+        </div>` : ''}
+      ${(l.refs || []).length ? `
+        <div class="flex flex-wrap gap-2 pt-2">${l.refs.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="badge badge-jump">🔗 ${esc(r.title || r.url)}</a>`).join('')}</div>` : ''}
+      ${(l.attachments || []).length ? `
+        <div class="thumb-grid">${l.attachments.map(att => `<div class="thumb-item"><img src="${att.dataUrl}" alt="${esc(att.name)}" data-lightbox="${esc(att.dataUrl)}" data-cap="${esc(att.name)}"></div>`).join('')}</div>` : ''}
+    </article>`;
+}
+
+function viewLogs() {
+  if (S.formOpen) {
+    return `
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+        <button type="button" id="cancelForm" class="btn btn-s btn-xs">← Kembali ke Daftar Log</button>
+        <span class="text-xs muted">Pintasan: Ctrl+Enter untuk menyimpan</span>
+      </div>
+      ${formHTML()}`;
+  }
+  if (S.readLogId) {
+    const rl = S.logs.find(x => x.id === S.readLogId);
+    if (rl) return viewReader(rl);
+    S.readLogId = null;
+  }
+  const cats = allCats();
+  const tags = allTags();
+  const nbLogs = S.nbFilter ? S.logs.filter(l => logNotebook(l) === S.nbFilter) : S.logs;
+  const st = computeStats(nbLogs, S.todos);
+  return `
+    ${h1(S.nbFilter ? `Log: ${esc(S.nbFilter)}` : 'Log Aktivitas')}
+    <div class="strip">
+      <span>🔥 Streak: <strong>${st.currentStreak} hari</strong></span>
+      <span>📓 Total Log: <strong>${st.totalLogs}</strong></span>
+      <span>✅ Rencana: <strong>${st.todoDone}/${st.todoTotal}</strong> (${st.completionPct}%)</span>
+      ${st.todoOverdue ? `<span style="color:var(--danger)">⚠️ ${st.todoOverdue} terlewat</span>` : ''}
+    </div>
+    <button id="openForm" class="btn btn-p mb-4">+ Catat Progres Baru</button>
+    <div class="card card-sm mb-4 space-y-2">
+      <input id="search" dir="auto" class="inp" placeholder="Cari judul, isi, #tag, atau referensi…" value="${esc(S.search)}">
+      <div class="flex flex-wrap gap-2 items-center">
+        <button data-catf="" class="chip ${!S.catFilter ? 'chip-active' : ''}">Semua</button>
+        ${cats.map(c => `<button data-catf="${esc(c)}" data-ctx="cat:${esc(c)}" class="chip ${S.catFilter === c ? 'chip-active' : ''}">${esc(c)}</button>`).join('')}
+        <button type="button" data-addcat class="chip chip-add">+ Tambah</button>
+      </div>
+      ${tags.length ? `
+        <div class="flex flex-wrap gap-1 items-center pt-1">
+          <span class="text-xs muted">Tag:</span>
+          ${S.tagFilter ? `<button type="button" data-tagf="" class="badge badge-over" style="cursor:pointer">✕ #${esc(S.tagFilter)}</button>` : ''}
+          ${tags.map(t => `<button type="button" data-tagf="${esc(t)}" class="badge badge-tag ${S.tagFilter === t ? 'chip-active' : ''}">#${esc(t)}</button>`).join('')}
+        </div>` : ''}
+      <div class="text-xs muted">Tip: Klik judul log untuk Mode Baca Penuh, atau klik kanan / tekan lama untuk menu cepat.</div>
+    </div>
+    <div id="logList">${logCards()}</div>`;
+}
+
+/* ---- Todos View ---- */
+function viewTodos() {
+  const f = S.todoFilter;
+  const list = S.todos.filter(t => f === 'all' || (f === 'active' ? !t.is_completed : t.is_completed));
+  const sorted = [...list].sort((a, b) => {
+    if (a.is_completed !== b.is_completed) return a.is_completed ? 1 : -1;
+    if (a.due_date && b.due_date) return a.due_date.localeCompare(b.due_date);
+    if (a.due_date) return -1;
+    if (b.due_date) return 1;
+    return (b.created_at || 0) - (a.created_at || 0);
+  });
+  const tabs = [['all', 'Semua'], ['active', 'Belum Selesai'], ['done', 'Selesai']];
+  return `
+    ${h1('Daftar Rencana')}
+    <form id="todoForm" class="card card-sm mb-4 flex flex-wrap gap-2 items-center">
+      <input id="newTodo" dir="auto" class="inp flex-1" style="min-width:200px" placeholder="Tambah tugas mandiri…" maxlength="300" required>
+      <div class="flex gap-2 items-center">
+        <label class="text-xs muted flex items-center gap-1">
+          <span>Deadline:</span>
+          <input type="date" id="newTodoDue" class="inp inp-sm inp-auto">
+        </label>
+        <button class="btn btn-p" type="submit">Tambah</button>
+      </div>
+    </form>
+    <div class="flex gap-2 mb-4">${tabs.map(([k, l]) => `<button data-tf="${k}" class="chip ${f === k ? 'chip-active' : ''}">${l}</button>`).join('')}</div>
+    ${!sorted.length ? empty('✅', 'Tidak ada tugas', f === 'all' ? 'Tambahkan tugas atau buat log dengan langkah selanjutnya.' : 'Tidak ada tugas pada filter ini.') :
+    sorted.map(t => `
+      <div data-ctx="todo:${esc(t.id)}" class="card card-sm mb-2 flex items-start gap-3 ${t.is_completed ? 'todo-done' : ''}">
+        <input type="checkbox" class="chk" data-toggle="${esc(t.id)}" ${t.is_completed ? 'checked' : ''}>
+        <div class="flex-1">
+          ${S.editTodo === t.id
+            ? `<form data-editform="${esc(t.id)}" class="flex flex-wrap gap-2 items-center">
+                <input id="editTodoInput" dir="auto" class="inp flex-1" style="min-width:180px" value="${esc(t.task)}" maxlength="300" required>
+                <div class="flex gap-2 items-center">
+                  <input type="date" id="editTodoDue" class="inp inp-sm inp-auto" value="${esc(t.due_date || '')}" title="Deadline / tenggat">
+                  <button class="btn btn-p btn-xs" type="submit">Simpan</button>
+                  <button type="button" data-canceledit class="btn btn-s btn-xs">Batal</button>
+                </div>
+              </form>`
+            : `<div>
+                <div class="todo-text text-sm" style="font-weight:500">${esc(t.task)}</div>
+                <div class="flex flex-wrap items-center gap-2 mt-1">
+                  ${dueBadge(t.due_date, t.is_completed)}
+                  ${t.log_id ? `<button type="button" data-jumplog="${esc(t.log_id)}" class="badge badge-jump" title="Lihat log asal">📄 Dari log: ${esc(t.origin_title || '(log)')}</button>` : ''}
+                </div>
+              </div>`}
+        </div>
+        <div class="flex gap-1">
+          <button class="btn btn-s btn-xs" data-edittodo="${esc(t.id)}" title="Edit tugas">✎</button>
+          <button class="btn btn-d btn-xs" data-deltodo="${esc(t.id)}" title="Hapus tugas">✕</button>
+        </div>
+      </div>`).join('')}`;
+}
+
+/* ---- Stats & Heatmap View ---- */
+function viewStats() {
+  const st = computeStats();
+  const heat = buildHeatmapData(S.logs, 18);
+  const maxCat = st.categoryCounts[0]?.[1] || 1;
+  const maxTag = st.tagCounts[0]?.[1] || 1;
+  return `
+    ${h1('Statistik & Progres')}
+    <div class="grid-kpi mb-4">
+      <div class="card card-sm"><div class="kpi-val">${st.totalLogs}</div><div class="kpi-lbl">Total Log (${st.activeDays} hari aktif)</div></div>
+      <div class="card card-sm"><div class="kpi-val">🔥 ${st.currentStreak}</div><div class="kpi-lbl">Streak Saat Ini (Maks ${st.longestStreak} hr)</div></div>
+      <div class="card card-sm"><div class="kpi-val">${st.completionPct}%</div><div class="kpi-lbl">Rencana Selesai (${st.todoDone}/${st.todoTotal})</div></div>
+      <div class="card card-sm"><div class="kpi-val">${st.totalRefs + st.totalAttachments}</div><div class="kpi-lbl">${st.totalRefs} Referensi · ${st.totalAttachments} Gambar</div></div>
+    </div>
+
+    <section class="card mb-4">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+        <h2 class="h2" style="margin:0">Activity Heatmap (18 Minggu Terakhir)</h2>
+        <div class="flex items-center gap-1 text-xs muted">
+          <span>Kurang</span>
+          <span class="heat-cell"></span>
+          <span class="heat-cell heat-1"></span>
+          <span class="heat-cell heat-2"></span>
+          <span class="heat-cell heat-3"></span>
+          <span class="heat-cell heat-4"></span>
+          <span>Banyak</span>
+        </div>
+      </div>
+      <div class="heat-wrap">
+        <div class="heat-grid">
+          ${heat.map(c => `<div class="heat-cell ${c.level ? 'heat-' + c.level : ''}" title="${c.date}: ${c.count} log"></div>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2 class="h2">Distribusi Kategori</h2>
+        ${st.categoryCounts.length ? `<div class="space-y-2">
+          ${st.categoryCounts.map(([name, cnt]) => `
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>${esc(name)}</span><strong>${cnt}</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.round((cnt / maxCat) * 100)}%"></div></div>
+            </div>`).join('')}
+        </div>` : '<p class="text-sm muted">Belum ada data log.</p>'}
+      </section>
+      <section class="card">
+        <h2 class="h2">Top Tag (#)</h2>
+        ${st.tagCounts.length ? `<div class="space-y-2">
+          ${st.tagCounts.slice(0, 8).map(([tag, cnt]) => `
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>#${esc(tag)}</span><strong>${cnt}</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.round((cnt / maxTag) * 100)}%"></div></div>
+            </div>`).join('')}
+        </div>` : '<p class="text-sm muted">Belum ada tag pada log.</p>'}
+      </section>
+    </div>`;
+}
+
+/* ---- Backup & Print Report View ---- */
+function viewBackup() {
+  const m = S.prefs.reportMeta || {};
+  return `
+    ${h1('Ekspor & Cadangan')}
+    <div class="space-y-4">
+      <section class="card">
+        <h2 class="h2">Ekspor &amp; Impor JSON</h2>
+        <p class="text-sm muted mb-3">Cadangkan seluruh data (log, lampiran, tugas, preferensi) atau pulihkan dari file cadangan.</p>
+        <div class="flex flex-wrap gap-3 items-center">
+          <button id="exportBtn" class="btn btn-p">Unduh FiqLog_backup_${today()}.json</button>
+          <label class="btn btn-s" style="cursor:pointer">
+            <span>Impor JSON</span>
+            <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+          </label>
+        </div>
+      </section>
+
+      <section class="card space-y-3">
+        <h2 class="h2">Laporan Bimbingan &amp; Cetak PDF</h2>
+        <div class="grid-2">
+          <label class="text-sm">Dari Tanggal<input type="date" id="r_from" class="inp mt-1" value="${shiftDate(today(), -30)}"></label>
+          <label class="text-sm">Sampai Tanggal<input type="date" id="r_to" class="inp mt-1" value="${today()}"></label>
+        </div>
+        <div class="grid-2">
+          <label class="text-sm">Nama Peneliti / NIM<input id="rm_researcher" class="inp mt-1" placeholder="Opsional untuk kop cetak" value="${esc(m.researcher || '')}"></label>
+          <label class="text-sm">Dosen Pembimbing<input id="rm_supervisor" class="inp mt-1" placeholder="Opsional untuk tanda tangan" value="${esc(m.supervisor || '')}"></label>
+        </div>
+        <label class="text-sm" style="display:block">Judul Riset / Skripsi<input id="rm_title" class="inp mt-1" placeholder="Opsional untuk kop laporan" value="${esc(m.title || '')}"></label>
+        <div class="flex flex-wrap gap-4 text-sm">
+          <label class="flex items-center gap-2"><input type="checkbox" id="rm_todos" ${m.includeTodos !== false ? 'checked' : ''}> Sertakan Langkah Selanjutnya</label>
+          <label class="flex items-center gap-2"><input type="checkbox" id="rm_stats" ${m.includeStats !== false ? 'checked' : ''}> Sertakan Ringkasan Progres</label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="genReport" class="btn btn-s">Buat Teks Markdown</button>
+          <button id="copyReport" class="btn btn-s">Copy Markdown</button>
+          <button id="printReport" class="btn btn-p">🖨 Cetak / Simpan PDF</button>
+        </div>
+        <textarea id="reportOut" rows="9" class="inp font-mono text-xs" readonly placeholder="Klik 'Buat Teks Markdown' untuk pratinjau laporan teks...">${esc(S.reportText)}</textarea>
+      </section>
+
+      <section class="card" style="border-color:var(--danger)">
+        <h2 class="h2" style="color:var(--danger)">Reset Basis Data</h2>
+        <p class="text-sm muted mb-3">Menghapus permanen seluruh log dan rencana di browser ini.</p>
+        <button id="resetBtn" class="btn btn-d" style="border:1px solid var(--danger)">Hapus Semua Data</button>
+      </section>
+    </div>`;
+}
+
+/* ============ Form Draft & Actions ============ */
+function syncFormToDraft() {
+  if (!S.formOpen) return;
+  const fDate = $('#f_date'), fTime = $('#f_time'), fTitle = $('#f_title'), fContent = $('#f_content'), fTags = $('#f_tags');
+  if (fDate || fTime || fTitle || fContent) {
+    S.draft.vals = {
+      date: fDate ? fDate.value : (S.draft.vals?.date || today()),
+      time: fTime ? fTime.value : (S.draft.vals?.time || nowTime()),
+      title: fTitle ? fTitle.value : (S.draft.vals?.title || ''),
+      content: fContent ? fContent.value : (S.draft.vals?.content || '')
+    };
+  }
+  if (fTags) S.draft.tagsText = fTags.value;
+  const fNb = $('#f_notebook');
+  if (fNb) S.draft.notebook = fNb.value || 'Utama';
+  document.querySelectorAll('[data-item]').forEach(i => {
+    const it = S.draft.items[+i.dataset.item];
+    if (it) it.text = i.value;
+  });
+  document.querySelectorAll('[data-item-due]').forEach(i => {
+    const it = S.draft.items[+i.dataset.itemDue];
+    if (it) it.due_date = i.value;
+  });
+  document.querySelectorAll('[data-ref-title]').forEach(i => {
+    const r = S.draft.refs[+i.dataset.refTitle];
+    if (r) r.title = i.value;
+  });
+  document.querySelectorAll('[data-ref-url]').forEach(i => {
+    const r = S.draft.refs[+i.dataset.refUrl];
+    if (r) r.url = i.value;
+  });
+}
+
+function rerenderForm() {
+  syncFormToDraft();
+  render();
+  scheduleDraftSave();
+}
+
+function insertMarkdownSnippet(snippet) {
+  const ta = $('#f_content');
+  if (!ta) return;
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? ta.value.length;
+  const selected = ta.value.slice(start, end);
+  let out = snippet;
+  if (selected && snippet.includes('teks')) out = snippet.replace('teks', selected);
+  else if (selected && snippet.includes('kode')) out = snippet.replace('kode', selected);
+  else if (selected && snippet.includes('kutipan')) out = snippet.replace('kutipan', selected);
+  ta.value = ta.value.slice(0, start) + out + ta.value.slice(end);
+  ta.focus();
+  ta.selectionStart = ta.selectionEnd = start + out.length;
+  scheduleDraftSave();
+}
+
+function compressImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Gagal membaca gambar'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Format gambar tidak didukung'));
+      img.onload = () => {
+        const maxDim = 1200;
+        let w = img.naturalWidth, h = img.naturalHeight;
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+          else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        let dataUrl = canvas.toDataURL('image/webp', 0.78);
+        if (!dataUrl.startsWith('data:image/webp')) dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        resolve({ id: uid('att'), name: file.name, dataUrl });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function saveLog(e) {
+  e.preventDefault();
+  syncFormToDraft();
+  const title = ($('#f_title')?.value || '').trim();
+  if (!title) { toast('Judul wajib diisi'); $('#f_title')?.focus(); return; }
+
+  const items = S.draft.items
+    .map(it => ({ text: it.text.trim(), todoId: it.todoId, due_date: it.due_date || '' }))
+    .filter(it => it.text);
+
+  const refs = S.draft.refs
+    .map(r => ({ title: r.title.trim(), url: normalizeUrl(r.url) }))
+    .filter(r => r.url);
+
+  const tags = parseTags($('#f_tags')?.value || S.draft.tagsText);
+  const ts = Date.now(), editId = S.draft.editId;
+  const old = editId ? S.logs.find(l => l.id === editId) : null;
+  const id = old ? old.id : uid('log');
+
+  const writes = [];
+  const keptIds = new Set();
+  const actionItemIds = [];
+
+  items.forEach((it, i) => {
+    const ex = it.todoId && S.todos.find(t => t.id === it.todoId);
+    if (ex) {
+      keptIds.add(ex.id);
+      actionItemIds.push(ex.id);
+      writes.push({
+        store: 'todos',
+        value: { ...ex, task: it.text, due_date: it.due_date, origin_title: title }
+      });
+    } else {
+      const newTodoId = uid('todo') + i;
+      actionItemIds.push(newTodoId);
+      writes.push({
+        store: 'todos',
+        value: {
+          id: newTodoId, log_id: id, task: it.text, due_date: it.due_date,
+          is_completed: false, origin_title: title, created_at: ts + i
+        }
+      });
+    }
+  });
+
+  if (old) {
+    S.todos.filter(t => t.log_id === id && !keptIds.has(t.id) && !S.draft.origIds.includes(t.id))
+      .forEach(t => writes.push({ store: 'todos', value: { ...t, origin_title: title } }));
+  }
+
+  const log = {
+    ...(old || {}),
+    id,
+    notebook: S.draft.notebook || 'Utama',
+    title,
+    category: S.draft.category,
+    tags,
+    pinned: !!S.draft.pinned,
+    date: $('#f_date')?.value || today(),
+    time: $('#f_time')?.value || nowTime(),
+    content: ($('#f_content')?.value || '').trim(),
+    action_items: items.map(i => i.text),
+    action_item_ids: actionItemIds,
+    refs,
+    attachments: S.draft.attachments || [],
+    created_at: old ? old.created_at : ts,
+    updated_at: ts
+  };
+  writes.unshift({ store: 'logs', value: log });
+
+  const removed = old ? S.draft.origIds.filter(tid => !keptIds.has(tid)) : [];
+  try {
+    await StorageEngine.multiPut(writes);
+    for (const tid of removed) await StorageEngine.delete('todos', tid);
+    if (log.category && !S.cats.includes(log.category)) {
+      S.cats.push(log.category);
+      await saveCats();
+    }
+  } catch (err) {
+    console.error(err);
+    toast('Gagal menyimpan');
+    return;
+  }
+
+  S.draft = newDraft();
+  S.formOpen = false;
+  S.previewMode = false;
+  S.readLogId = null;
+  await clearDraftStorage();
+  await load();
+  render();
+  toast(old ? 'Log diperbarui' : 'Log tersimpan');
+}
+
+async function addTodo(e) {
+  e.preventDefault();
+  const task = $('#newTodo').value.trim();
+  if (!task) { toast('Teks tugas wajib diisi'); return; }
+  const due_date = $('#newTodoDue')?.value || '';
+  await StorageEngine.put('todos', {
+    id: uid('todo'), log_id: null, task, due_date,
+    is_completed: false, origin_title: '', created_at: Date.now()
+  });
+  await load();
+  render();
+  toast('Tugas ditambahkan');
+}
+
+function buildReport(from, to) {
+  const list = S.logs.filter(l => l.date >= from && l.date <= to)
+    .sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+  if (!list.length) return 'Tidak ada log pada rentang tanggal ini.';
+  let out = `# Laporan Progres ${from} s/d ${to}\n\n`;
+  let d = '';
+  list.forEach(l => {
+    if (l.date !== d) { d = l.date; out += `## ${d}\n\n`; }
+    out += logToMarkdown(l) + '\n';
+  });
+  return out.trim();
+}
+
+function buildPrintReportHTML(from, to) {
+  const m = S.prefs.reportMeta || {};
+  const list = S.logs.filter(l => l.date >= from && l.date <= to)
+    .sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+  const st = computeStats(list, S.todos);
+
+  return `
+    <div class="print-kop">
+      <div style="font-size:1.25rem;font-weight:700">LAPORAN LOG PROGRES RISET</div>
+      ${m.title ? `<div style="font-size:1rem;font-weight:600;margin-top:0.2rem">${esc(m.title)}</div>` : ''}
+      <div class="print-meta">
+        <div><strong>Peneliti:</strong> ${esc(m.researcher || '-')}</div>
+        <div><strong>Periode:</strong> ${esc(from)} s/d ${esc(to)}</div>
+        <div><strong>Pembimbing:</strong> ${esc(m.supervisor || '-')}</div>
+        <div><strong>Dicetak:</strong> ${today()}</div>
+      </div>
+    </div>
+    ${m.includeStats !== false ? `
+      <div style="font-size:0.85rem;margin-bottom:1rem;padding:0.5rem 0.75rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:0.35rem">
+        <strong>Ringkasan Periode:</strong> ${list.length} catatan log · ${st.activeDays} hari aktif · Penyelesaian seluruh rencana: ${st.todoDone}/${st.todoTotal} (${st.completionPct}%)
+      </div>` : ''}
+    ${list.length ? list.map(l => {
+      const resolved = resolveLogTodos(l);
+      return `
+      <div class="print-entry">
+        <div class="print-entry-head">
+          <span>${esc(l.title)}</span>
+          <span style="font-size:0.8rem;font-weight:500">${esc(l.date)} ${esc(l.time)} · ${esc(l.category || 'Tanpa kategori')}</span>
+        </div>
+        ${(l.tags || []).length ? `<div style="font-size:0.75rem;color:#475569;margin-bottom:0.35rem">${l.tags.map(t => '#' + esc(t)).join(' ')}</div>` : ''}
+        ${l.content ? `<div class="md-prose" style="font-size:0.85rem">${renderMarkdown(l.content)}</div>` : ''}
+        ${m.includeTodos !== false && resolved.length ? `
+          <div style="margin-top:0.45rem;font-size:0.82rem">
+            <strong>Langkah Selanjutnya:</strong>
+            <ul style="margin:0.2rem 0 0 1.2rem;padding:0">
+              ${resolved.map(({ text, todo }) => `<li>[${todo && todo.is_completed ? '✓' : ' '}] ${esc(text)}${todo && todo.due_date ? ` (Tenggat: ${esc(todo.due_date)})` : ''}</li>`).join('')}
+            </ul>
+          </div>` : ''}
+      </div>`;
+    }).join('') : '<p>Tidak ada log pada rentang tanggal ini.</p>'}
+    <div class="print-sign">
+      <div class="print-sign-box">
+        <div>Mengetahui, Dosen Pembimbing</div>
+        <div class="print-sign-line">${esc(m.supervisor || '( .................................... )')}</div>
+      </div>
+      <div class="print-sign-box">
+        <div>Peneliti</div>
+        <div class="print-sign-line">${esc(m.researcher || '( .................................... )')}</div>
+      </div>
+    </div>`;
+}
+
+function buildSingleLogPrintHTML(l, style = 'clean', includeImages = true) {
+  const m = S.prefs.reportMeta || {};
+  const resolved = resolveLogTodos(l);
+  const bodyHtml = l.content ? `<div class="md-prose">${renderMarkdown(l.content)}</div>` : '';
+  const imgsHtml = includeImages && (l.attachments || []).length
+    ? `<div class="print-img-grid">${l.attachments.map(a => `<img src="${a.dataUrl}" alt="${esc(a.name)}">`).join('')}</div>`
+    : '';
+  const todosHtml = resolved.length ? `
+    <div style="margin-top:0.85rem;font-size:0.88rem">
+      <strong>Langkah Selanjutnya:</strong>
+      <ul style="margin:0.25rem 0 0 1.25rem;padding:0">
+        ${resolved.map(({ text, todo }) => `<li ${arAttr(text)}>[${todo && todo.is_completed ? '✓' : ' '}] ${esc(text)}${todo && todo.due_date ? ` (Tenggat: ${esc(todo.due_date)})` : ''}</li>`).join('')}
+      </ul>
+    </div>` : '';
+  const refsHtml = (l.refs || []).length ? `
+    <div style="margin-top:0.75rem;font-size:0.85rem">
+      <strong>Referensi:</strong>
+      <ul style="margin:0.25rem 0 0 1.25rem;padding:0">
+        ${l.refs.map(r => `<li>${esc(r.title || r.url)} — ${esc(r.url)}</li>`).join('')}
+      </ul>
+    </div>` : '';
+
+  if (style === 'minimal') {
+    return `
+      <div class="print-minimal">
+        <h1 class="print-minimal-title" dir="auto">${esc(l.title)}</h1>
+        ${bodyHtml}
+        ${imgsHtml}
+      </div>`;
+  }
+  if (style === 'academic') {
+    return `
+      <div class="print-academic">
+        <div class="print-acad-box">
+          <div style="font-size:1.3rem;font-weight:700" dir="auto">${esc(l.title)}</div>
+          <div class="print-meta" style="margin-top:0.45rem">
+            <div><strong>Tanggal:</strong> ${esc(l.date)} ${esc(l.time)}</div>
+            <div><strong>Ruang Kerja:</strong> ${esc(logNotebook(l))}</div>
+            <div><strong>Kategori:</strong> ${esc(l.category || '-')}</div>
+            <div><strong>Peneliti:</strong> ${esc(m.researcher || '-')}</div>
+          </div>
+          ${(l.tags || []).length ? `<div style="font-size:0.78rem;color:#475569;margin-top:0.35rem">${l.tags.map(t => '#' + esc(t)).join(' ')}</div>` : ''}
+        </div>
+        ${bodyHtml}
+        ${imgsHtml}
+        ${todosHtml ? `<div class="print-box-sec">${todosHtml}</div>` : ''}
+        ${refsHtml ? `<div class="print-box-sec">${refsHtml}</div>` : ''}
+      </div>`;
+  }
+  return `
+    <div class="print-clean">
+      <div class="print-clean-head">
+        <h1 style="font-size:1.4rem;font-weight:700;margin-bottom:0.25rem" dir="auto">${esc(l.title)}</h1>
+        <div style="font-size:0.82rem;color:#475569">
+          📅 ${esc(l.date)} ${esc(l.time)} · 📓 ${esc(logNotebook(l))}${l.category ? ` · 🏷 ${esc(l.category)}` : ''}${(l.tags || []).length ? ' · ' + l.tags.map(t => '#' + esc(t)).join(' ') : ''}
+        </div>
+      </div>
+      ${bodyHtml}
+      ${imgsHtml}
+      ${todosHtml}
+      ${refsHtml}
+      <div style="margin-top:1.5rem;padding-top:0.5rem;border-top:1px solid #e2e8f0;font-size:0.75rem;color:#64748b">
+        Dicetak dari FiqLog · ${today()}
+      </div>
+    </div>`;
+}
+
+function renderPdfModal() {
+  const modal = $('#pdfModal');
+  if (!modal) return;
+  if (!S.pdfTargetId) { modal.classList.add('hidden'); return; }
+  const curStyle = S.prefs.pdfStyle || 'clean';
+  const incImg = S.prefs.pdfImages !== false;
+  modal.innerHTML = `
+    <div class="modal-card space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="h2" style="margin:0">🖨 Pilih Gaya PDF Catatan</h2>
+        <button type="button" id="pdfCancel" class="btn btn-xs btn-s">✕</button>
+      </div>
+      <div class="space-y-2">
+        ${PDF_STYLES.map(st => `
+          <button type="button" data-pdfstyle="${st.id}" class="style-opt w-full text-left ${curStyle === st.id ? 'active' : ''}" style="width:100%;text-align:left">
+            <span style="font-weight:700;color:var(--accent)">${curStyle === st.id ? '●' : '○'}</span>
+            <div>
+              <div class="text-sm" style="font-weight:600">${st.label}</div>
+              <div class="text-xs muted">${st.desc}</div>
+            </div>
+          </button>`).join('')}
+      </div>
+      <label class="flex items-center gap-2 text-sm">
+        <input type="checkbox" id="pdfIncImg" ${incImg ? 'checked' : ''}> Sertakan gambar lampiran (jika ada)
+      </label>
+      <div class="flex gap-2 justify-end pt-1">
+        <button type="button" id="pdfCancelBtn" class="btn btn-s btn-xs">Batal</button>
+        <button type="button" id="pdfConfirm" class="btn btn-p btn-xs">🖨 Lanjut Cetak / Simpan PDF</button>
+      </div>
+    </div>`;
+  modal.classList.remove('hidden');
+}
+
+function openPdfModal(logId) {
+  S.pdfTargetId = logId;
+  renderPdfModal();
+}
+
+function printSingleLog(l, style = 'clean', includeImages = true) {
+  const prevTitle = document.title;
+  document.title = (l.title || 'FiqLog_Catatan').replace(/[\\/:*?"<>|]/g, '_');
+  $('#printArea').innerHTML = buildSingleLogPrintHTML(l, style, includeImages);
+  window.print();
+  setTimeout(() => { document.title = prevTitle; }, 500);
+}
+
+async function exportData() {
+  const data = {
+    app: 'FiqLog', version: 3, exported_at: new Date().toISOString(),
+    logs: S.logs, todos: S.todos,
+    settings: [
+      { key: 'user_preferences', value: S.prefs },
+      { key: 'categories', value: allCats() },
+      { key: 'notebooks', value: allNotebooks() }
+    ]
+  };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = `FiqLog_backup_${today()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function importData(file) {
+  try {
+    const d = JSON.parse(await file.text());
+    if (!d || typeof d !== 'object' || !Array.isArray(d.logs) || !Array.isArray(d.todos)) throw 0;
+    const okLog = l => l && typeof l.id === 'string' && typeof l.title === 'string';
+    const okTodo = t => t && typeof t.id === 'string' && typeof t.task === 'string';
+    if (!d.logs.every(okLog) || !d.todos.every(okTodo)) throw 0;
+    if (!confirm(`Impor ${d.logs.length} log dan ${d.todos.length} tugas?`)) return;
+    const w = [
+      ...d.logs.map(value => ({
+        store: 'logs',
+        value: {
+          notebook: 'Utama', category: '', tags: [], pinned: false, date: today(), time: '00:00',
+          content: '', action_items: [], action_item_ids: [], refs: [], attachments: [],
+          created_at: Date.now(), updated_at: Date.now(), ...value
+        }
+      })),
+      ...d.todos.map(value => ({
+        store: 'todos',
+        value: { log_id: null, is_completed: false, due_date: '', origin_title: '', created_at: Date.now(), ...value }
+      }))
+    ];
+    (d.settings || [])
+      .filter(x => x && ['user_preferences', 'categories', 'notebooks'].includes(x.key) && x.value)
+      .forEach(x => w.push({ store: 'settings', value: { key: x.key, value: x.value } }));
+    if (w.length) await StorageEngine.multiPut(w);
+    await load();
+    render();
+    toast('Impor berhasil');
+  } catch {
+    toast('File tidak valid / skema salah');
+  }
+}
+
+/* ============ Edit / Category / Pin / Jump Actions ============ */
+function openEditLog(l) {
+  const resolved = resolveLogTodos(l);
+  const items = resolved.map(({ text, todo }) => ({
+    text,
+    todoId: todo ? todo.id : null,
+    due_date: todo ? (todo.due_date || '') : ''
+  }));
+  S.draft = {
+    notebook: logNotebook(l),
+    category: l.category || '',
+    tagsText: (l.tags || []).join(', '),
+    pinned: !!l.pinned,
+    items,
+    refs: (l.refs || []).map(r => ({ ...r })),
+    attachments: (l.attachments || []).map(a => ({ ...a })),
+    editId: l.id,
+    origIds: items.map(i => i.todoId).filter(Boolean),
+    vals: { date: l.date, time: l.time, title: l.title, content: l.content || '' }
+  };
+  S.draftRestored = false;
+  S.previewMode = false;
+  S.readLogId = null;
+  S.tab = 'logs';
+  S.formOpen = true;
+  render();
+  scheduleDraftSave();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  $('#f_content')?.focus();
+}
+
+async function togglePinLog(l) {
+  l.pinned = !l.pinned;
+  l.updated_at = Date.now();
+  await StorageEngine.put('logs', l);
+  await load();
+  render();
+  toast(l.pinned ? 'Log disematkan' : 'Sematan dilepas');
+}
+
+async function delLog(l) {
+  if (!confirm(`Hapus log "${l.title}"?`)) return;
+  const related = S.todos.filter(t => t.log_id === l.id);
+  const delTodos = related.length && confirm(`Log ini punya ${related.length} tugas terkait.\nOK = hapus juga tugasnya\nBatal = pertahankan tugas`);
+  await StorageEngine.delete('logs', l.id);
+  if (delTodos) for (const r of related) await StorageEngine.delete('todos', r.id);
+  await load();
+  render();
+  toast('Log dihapus');
+}
+
+async function delTodo(id) {
+  if (!confirm('Hapus tugas ini?')) return;
+  await StorageEngine.delete('todos', id);
+  await load();
+  render();
+}
+
+async function saveTodoEdit(id, text, due) {
+  text = text.trim();
+  if (!text) { toast('Teks tugas wajib diisi'); return; }
+  const t = S.todos.find(x => x.id === id);
+  if (!t) return;
+  const old = t.task;
+  t.task = text;
+  t.due_date = due || '';
+  await StorageEngine.put('todos', t);
+  if (t.log_id) {
+    const l = S.logs.find(x => x.id === t.log_id);
+    if (l) {
+      let idx = Array.isArray(l.action_item_ids) ? l.action_item_ids.indexOf(t.id) : -1;
+      if (idx < 0) idx = (l.action_items || []).indexOf(old);
+      if (idx >= 0) {
+        l.action_items[idx] = text;
+        l.updated_at = Date.now();
+        await StorageEngine.put('logs', l);
+      }
+    }
+  }
+  S.editTodo = null;
+  await load();
+  render();
+  toast('Tugas diperbarui');
+}
+
+function jumpToLog(logId) {
+  const target = S.logs.find(l => l.id === logId);
+  if (!target) { toast('Log asal sudah dihapus'); return; }
+  if (S.formOpen) {
+    S.formOpen = false;
+    S.previewMode = false;
+  }
+  S.readLogId = null;
+  S.tab = 'logs';
+  if (S.nbFilter && logNotebook(target) !== S.nbFilter) S.nbFilter = '';
+  if (!filteredLogs().some(l => l.id === logId)) {
+    S.search = ''; S.catFilter = ''; S.tagFilter = '';
+  }
+  render();
+  const el = document.getElementById(`log-${logId}`);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('log-highlight');
+    setTimeout(() => el.classList.remove('log-highlight'), 2100);
+  }
+}
+
+async function addNotebook() {
+  let n = prompt('Tambah ruang kerja / notebook baru:');
+  if (n === null) return;
+  n = n.trim().slice(0, 40);
+  if (!n) return;
+  if (!allNotebooks().includes(n)) {
+    S.notebooks.push(n);
+    await saveNotebooks();
+  }
+  S.nbFilter = n;
+  S.readLogId = null;
+  render();
+  toast(`Notebook "${n}" aktif`);
+}
+async function renameNotebook(old) {
+  if (!old || old === 'Utama') return;
+  let n = prompt('Ganti nama notebook:', old);
+  if (n === null) return;
+  n = n.trim().slice(0, 40);
+  if (!n || n === old) return;
+  S.notebooks = [...new Set(allNotebooks().map(x => x === old ? n : x))];
+  for (const l of S.logs.filter(l => logNotebook(l) === old)) {
+    l.notebook = n; l.updated_at = Date.now();
+    await StorageEngine.put('logs', l);
+  }
+  if (S.nbFilter === old) S.nbFilter = n;
+  await saveNotebooks();
+  await load();
+  render();
+  toast('Notebook diganti nama');
+}
+async function delNotebook(name) {
+  if (!name || name === 'Utama') return;
+  const cnt = S.logs.filter(l => logNotebook(l) === name).length;
+  if (!confirm(`Hapus notebook "${name}"?` + (cnt ? `\n${cnt} log di dalamnya akan dipindahkan ke "Utama".` : ''))) return;
+  S.notebooks = allNotebooks().filter(x => x !== name);
+  for (const l of S.logs.filter(l => logNotebook(l) === name)) {
+    l.notebook = 'Utama'; l.updated_at = Date.now();
+    await StorageEngine.put('logs', l);
+  }
+  if (S.nbFilter === name) S.nbFilter = '';
+  await saveNotebooks();
+  await load();
+  render();
+  toast('Notebook dihapus');
+}
+
+function applyTemplate(tplId) {
+  const tp = NOTE_TEMPLATES.find(x => x.id === tplId);
+  if (!tp) return;
+  syncFormToDraft();
+  const curContent = ($('#f_content')?.value || '').trim();
+  if (curContent && tp.id !== 'kosong' && !confirm('Ganti isi catatan dengan templat ini?')) return;
+  S.draft.vals = {
+    ...(S.draft.vals || { date: today(), time: nowTime(), title: '', content: '' }),
+    title: tp.title || ($('#f_title')?.value || ''),
+    content: tp.content
+  };
+  if (tp.cat) S.draft.category = tp.cat;
+  if (tp.addTodo && !S.draft.items.length) {
+    S.draft.items.push({ text: '', todoId: null, due_date: '' });
+  }
+  S.previewMode = false;
+  render();
+  scheduleDraftSave();
+  $('#f_content')?.focus();
+}
+
+async function addCat(selectInDraft = false) {
+  let n = prompt('Tambah kategori baru:');
+  if (n === null) return;
+  n = n.trim().slice(0, 40);
+  if (!n) return;
+  const exists = allCats().includes(n);
+  if (!S.cats.includes(n)) {
+    S.cats.push(n);
+    await saveCats();
+    await load();
+  }
+  if (selectInDraft) S.draft.category = n;
+  if (S.formOpen) rerenderForm(); else render();
+  toast(exists && !selectInDraft ? 'Kategori sudah ada' : 'Kategori ditambahkan');
+}
+
+async function renameCat(old) {
+  let n = prompt('Ganti nama kategori:', old);
+  if (n === null) return;
+  n = n.trim().slice(0, 40);
+  if (!n || n === old) return;
+  S.cats = [...new Set(allCats().map(c => c === old ? n : c))];
+  for (const l of S.logs.filter(l => l.category === old)) {
+    l.category = n; l.updated_at = Date.now();
+    await StorageEngine.put('logs', l);
+  }
+  if (S.draft.category === old) S.draft.category = n;
+  if (S.catFilter === old) S.catFilter = n;
+  await saveCats();
+  await load();
+  if (S.formOpen) rerenderForm(); else render();
+  toast('Kategori diganti nama');
+}
+
+async function delCat(name) {
+  const n = S.logs.filter(l => l.category === name).length;
+  if (!confirm(`Hapus kategori "${name}"?` + (n ? `\n${n} log akan menjadi tanpa kategori.` : ''))) return;
+  S.cats = allCats().filter(c => c !== name);
+  for (const l of S.logs.filter(l => l.category === name)) {
+    l.category = ''; l.updated_at = Date.now();
+    await StorageEngine.put('logs', l);
+  }
+  if (S.draft.category === name) S.draft.category = '';
+  if (S.catFilter === name) S.catFilter = '';
+  await saveCats();
+  await load();
+  if (S.formOpen) rerenderForm(); else render();
+  toast('Kategori dihapus');
+}
+
+/* ============ Context Menu (right-click / long-press on handles & chips) ============ */
+const CTX = $('#ctx');
+function ctxItems(type) {
+  if (type === 'log') return [['read', '📖 Baca'], ['edit', '✎ Edit'], ['pin', '📌 Sematkan / Lepas'], ['copy', '⧉ Copy as Markdown'], ['pdf', '🖨 Save PDF'], ['del', '🗑 Hapus', 1]];
+  if (type === 'todo') return [['edit', '✎ Edit'], ['del', '🗑 Hapus', 1]];
+  return [['rename', '✎ Ganti nama'], ['del', '🗑 Hapus', 1]];
+}
+function showMenu(x, y, target) {
+  const type = target.slice(0, target.indexOf(':'));
+  CTX.dataset.target = target;
+  CTX.innerHTML = ctxItems(type).map(([k, l, d]) =>
+    `<button data-act="${k}" class="ctx-item" style="${d ? 'color:var(--danger)' : ''}">${l}</button>`).join('');
+  CTX.classList.remove('hidden');
+  const w = CTX.offsetWidth, h = CTX.offsetHeight;
+  CTX.style.left = Math.max(4, Math.min(x, innerWidth - w - 4)) + 'px';
+  CTX.style.top = Math.max(4, Math.min(y, innerHeight - h - 4)) + 'px';
+}
+const hideMenu = () => CTX.classList.add('hidden');
+let suppressUntil = 0, pressTimer = null, pressXY = null;
+document.addEventListener('contextmenu', e => {
+  const el = e.target.closest('[data-ctx]');
+  if (!el) return;
+  e.preventDefault();
+  suppressUntil = Date.now() + 800;
+  showMenu(e.clientX, e.clientY, el.dataset.ctx);
+});
+document.addEventListener('touchstart', e => {
+  if (e.target.closest('.log-body, input, textarea, button, a')) return;
+  const el = e.target.closest('[data-ctx]');
+  if (!el || e.touches.length !== 1) return;
+  const t = e.touches[0];
+  pressXY = [t.clientX, t.clientY];
+  clearTimeout(pressTimer);
+  pressTimer = setTimeout(() => {
+    suppressUntil = Date.now() + 800;
+    if (navigator.vibrate) navigator.vibrate(15);
+    showMenu(pressXY[0], pressXY[1], el.dataset.ctx);
+  }, 500);
+}, { passive: true });
+document.addEventListener('touchmove', e => {
+  if (!pressTimer) return;
+  const t = e.touches[0];
+  if (Math.abs(t.clientX - pressXY[0]) > 10 || Math.abs(t.clientY - pressXY[1]) > 10) {
+    clearTimeout(pressTimer);
+    pressTimer = null;
+  }
+}, { passive: true });
+['touchend', 'touchcancel'].forEach(ev => document.addEventListener(ev, () => { clearTimeout(pressTimer); pressTimer = null; }, { passive: true }));
+document.addEventListener('click', e => {
+  if (e.target.closest('#ctx')) return;
+  if (Date.now() < suppressUntil) { e.stopPropagation(); e.preventDefault(); return; }
+  hideMenu();
+}, true);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    hideMenu();
+    $('#lightbox').classList.add('hidden');
+    if (S.pdfTargetId) { S.pdfTargetId = null; renderPdfModal(); }
+  }
+});
+addEventListener('scroll', hideMenu, { passive: true });
+addEventListener('resize', hideMenu);
+CTX.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const target = CTX.dataset.target, i = target.indexOf(':'), type = target.slice(0, i), id = target.slice(i + 1), act = b.dataset.act;
+  hideMenu();
+  if (type === 'log') {
+    const l = S.logs.find(x => x.id === id);
+    if (!l) return;
+    if (act === 'read') { S.readLogId = l.id; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (act === 'edit') openEditLog(l);
+    else if (act === 'pin') togglePinLog(l);
+    else if (act === 'copy') copyText(logToMarkdown(l));
+    else if (act === 'pdf') openPdfModal(l.id);
+    else delLog(l);
+  } else if (type === 'todo') {
+    if (act === 'edit') {
+      S.editTodo = id; S.tab = 'todos'; render();
+      const inp = $('#editTodoInput'); if (inp) { inp.focus(); inp.select(); }
+    } else delTodo(id);
+  } else if (type === 'cat') {
+    if (act === 'rename') renameCat(id); else delCat(id);
+  }
+});
+
+/* ============ Lightbox ============ */
+document.addEventListener('click', e => {
+  const img = e.target.closest('[data-lightbox]');
+  if (img) {
+    $('#lightboxImg').src = img.dataset.lightbox;
+    $('#lightboxCap').textContent = img.dataset.cap || '';
+    $('#lightbox').classList.remove('hidden');
+    return;
+  }
+  if (e.target.id === 'lightbox' || e.target.id === 'lightboxClose') {
+    $('#lightbox').classList.add('hidden');
+  }
+});
+
+/* ============ Event Delegation ============ */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cycle],[data-sidebar],[data-zoom],[data-accent-pick]');
+  if (!b) return;
+  const P = S.prefs;
+  if (b.dataset.cycle) {
+    const next = (arr, cur) => arr[(arr.indexOf(cur) + 1) % arr.length];
+    if (b.dataset.cycle === 'theme') P.theme = next(THEMES.map(t => t.id), P.theme);
+    if (b.dataset.cycle === 'font') P.font = next(FONTS.map(f => f[0]), P.font);
+    if (b.dataset.cycle === 'bg') P.background = next(BACKGROUNDS.map(x => x[0]), P.background);
+    applyPrefs(); savePrefs();
+  } else if (b.dataset.zoom) {
+    const cur = resolveFontPx(P);
+    P.fontPx = b.dataset.zoom === 'reset'
+      ? FONT_PX_DEF
+      : Math.max(FONT_PX_MIN, Math.min(FONT_PX_MAX, cur + Number(b.dataset.zoom)));
+    applyPrefs(); savePrefs();
+    if (S.tab === 'logs' && S.formOpen) autoGrowEditor();
+  } else if (b.dataset.accentPick) {
+    P.accent = b.dataset.accentPick;
+    applyPrefs(); savePrefs();
+  } else if (b.dataset.sidebar) {
+    P.sidebar = b.dataset.sidebar === 'open';
+    applyPrefs(); savePrefs();
+  }
+});
+
+$('#nbBar').addEventListener('change', e => {
+  if (e.target.id === 'nbSelect') {
+    S.nbFilter = e.target.value;
+    S.readLogId = null;
+    render();
+  }
+});
+$('#nbBar').addEventListener('click', e => {
+  if (e.target.id === 'nbAdd') addNotebook();
+  else if (e.target.id === 'nbRename') renameNotebook(S.nbFilter);
+  else if (e.target.id === 'nbDel') delNotebook(S.nbFilter);
+});
+
+$('#pdfModal').addEventListener('click', e => {
+  const stBtn = e.target.closest('[data-pdfstyle]');
+  if (stBtn) {
+    S.prefs.pdfStyle = stBtn.dataset.pdfstyle;
+    savePrefs();
+    renderPdfModal();
+    return;
+  }
+  if (e.target.id === 'pdfModal' || e.target.id === 'pdfCancel' || e.target.id === 'pdfCancelBtn') {
+    S.pdfTargetId = null;
+    renderPdfModal();
+    return;
+  }
+  if (e.target.id === 'pdfConfirm') {
+    const log = S.logs.find(x => x.id === S.pdfTargetId);
+    const incImg = $('#pdfIncImg') ? $('#pdfIncImg').checked : true;
+    S.prefs.pdfImages = incImg;
+    savePrefs();
+    S.pdfTargetId = null;
+    renderPdfModal();
+    if (log) printSingleLog(log, S.prefs.pdfStyle || 'clean', incImg);
+  }
+});
+
+const V = $('#view');
+V.addEventListener('click', async e => {
+  const t = e.target, c = sel => t.closest(sel);
+  let el;
+  if (c('#openForm')) { S.formOpen = true; S.previewMode = false; S.readLogId = null; S.draft = newDraft(); render(); scheduleDraftSave(); $('#f_title')?.focus(); }
+  else if (c('#cancelForm')) { S.formOpen = false; S.previewMode = false; S.draft = newDraft(); await clearDraftStorage(); render(); }
+  else if (c('#closeReader')) { S.readLogId = null; render(); }
+  else if ((el = c('[data-toc]'))) { document.getElementById(el.dataset.toc)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else if ((el = c('[data-tpl]'))) { applyTemplate(el.dataset.tpl); }
+  else if (c('#togglePreview')) { syncFormToDraft(); S.previewMode = !S.previewMode; render(); }
+  else if (c('#clearDraftBtn')) {
+    if (!confirm('Bersihkan isi draft form ini?')) return;
+    S.draft = newDraft(); await clearDraftStorage(); render();
+  }
+  else if (c('#togglePinDraft')) { syncFormToDraft(); S.draft.pinned = !S.draft.pinned; rerenderForm(); }
+  else if ((el = c('[data-md]'))) insertMarkdownSnippet(el.dataset.md);
+  else if (c('[data-addcat]')) addCat(false);
+  else if (c('[data-addcat-form]')) addCat(true);
+  else if ((el = c('[data-cat]'))) { S.draft.category = S.draft.category === el.dataset.cat ? '' : el.dataset.cat; rerenderForm(); }
+  else if (c('#addItem')) {
+    syncFormToDraft();
+    S.draft.items.push({ text: '', todoId: null, due_date: '' });
+    rerenderForm();
+    const ins = document.querySelectorAll('[data-item]');
+    ins[ins.length - 1]?.focus();
+  }
+  else if ((el = c('[data-rmitem]'))) { syncFormToDraft(); S.draft.items.splice(+el.dataset.rmitem, 1); rerenderForm(); }
+  else if (c('#addRef')) {
+    syncFormToDraft();
+    S.draft.refs.push({ title: '', url: '' });
+    rerenderForm();
+    const ins = document.querySelectorAll('[data-ref-title]');
+    ins[ins.length - 1]?.focus();
+  }
+  else if ((el = c('[data-rmref]'))) { syncFormToDraft(); S.draft.refs.splice(+el.dataset.rmref, 1); rerenderForm(); }
+  else if ((el = c('[data-rmatt]'))) { syncFormToDraft(); S.draft.attachments.splice(+el.dataset.rmatt, 1); rerenderForm(); }
+  else if ((el = c('[data-catf]'))) { S.catFilter = el.dataset.catf; render(); }
+  else if ((el = c('[data-tagf]'))) { S.tagFilter = S.tagFilter === el.dataset.tagf ? '' : el.dataset.tagf; render(); }
+  else if ((el = c('[data-expandlog]'))) {
+    const id = el.dataset.expandlog;
+    if (S.expandedLogs.has(id)) S.expandedLogs.delete(id); else S.expandedLogs.add(id);
+    $('#logList').innerHTML = logCards();
+  }
+  else if ((el = c('[data-readlog]'))) { S.readLogId = el.dataset.readlog; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else if ((el = c('[data-pinlog]'))) { const l = S.logs.find(x => x.id === el.dataset.pinlog); if (l) togglePinLog(l); }
+  else if ((el = c('[data-editlog]'))) { const l = S.logs.find(x => x.id === el.dataset.editlog); if (l) openEditLog(l); }
+  else if ((el = c('[data-copylog]'))) { const l = S.logs.find(x => x.id === el.dataset.copylog); if (l) copyText(logToMarkdown(l)); }
+  else if ((el = c('[data-pdflog]'))) { openPdfModal(el.dataset.pdflog); }
+  else if ((el = c('[data-dellog]'))) { const l = S.logs.find(x => x.id === el.dataset.dellog); if (l) delLog(l); }
+  else if ((el = c('[data-tf]'))) { S.todoFilter = el.dataset.tf; render(); }
+  else if ((el = c('[data-edittodo]'))) {
+    S.editTodo = el.dataset.edittodo; render();
+    const inp = $('#editTodoInput'); if (inp) { inp.focus(); inp.select(); }
+  }
+  else if ((el = c('[data-deltodo]'))) delTodo(el.dataset.deltodo);
+  else if (c('[data-canceledit]')) { S.editTodo = null; render(); }
+  else if ((el = c('[data-jumplog]'))) jumpToLog(el.dataset.jumplog);
+  else if (c('#exportBtn')) exportData();
+  else if (c('#genReport')) { S.reportText = buildReport($('#r_from').value, $('#r_to').value); $('#reportOut').value = S.reportText; }
+  else if (c('#copyReport')) { const v = $('#reportOut').value; v ? copyText(v) : toast('Buat laporan dulu'); }
+  else if (c('#printReport')) {
+    const from = $('#r_from').value, to = $('#r_to').value;
+    $('#printArea').innerHTML = buildPrintReportHTML(from, to);
+    window.print();
+  }
+  else if (c('#resetBtn')) {
+    if (confirm('Hapus SEMUA data? Tidak bisa dibatalkan.') && confirm('Yakin? Pertimbangkan ekspor cadangan dulu.')) {
+      await Promise.all(['logs', 'todos'].map(s => StorageEngine.clear(s)));
+      await clearDraftStorage();
+      await load(); render(); toast('Data dihapus');
+    }
+  }
+});
+
+V.addEventListener('submit', e => {
+  if (e.target.id === 'logForm') saveLog(e);
+  else if (e.target.id === 'todoForm') addTodo(e);
+  else if (e.target.dataset.editform) {
+    e.preventDefault();
+    saveTodoEdit(e.target.dataset.editform, $('#editTodoInput').value, $('#editTodoDue')?.value);
+  }
+});
+
+V.addEventListener('keydown', e => {
+  if (e.target.id === 'editTodoInput' && e.key === 'Escape') { S.editTodo = null; render(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && e.target.closest('#logForm')) {
+    e.preventDefault();
+    $('#logForm')?.requestSubmit();
+  }
+});
+
+V.addEventListener('input', e => {
+  const id = e.target.id;
+  if (id === 'search') {
+    S.search = e.target.value;
+    $('#logList').innerHTML = logCards();
+    return;
+  }
+  if (e.target.closest('#logForm')) {
+    if (id === 'f_content') {
+      autoGrowEditor();
+      const ns = $('#noteStats');
+      if (ns) {
+        const ws = wordStats(e.target.value);
+        ns.textContent = `${ws.words} kata · ${ws.chars} karakter`;
+      }
+    }
+    scheduleDraftSave();
+    return;
+  }
+  if (['rm_researcher', 'rm_supervisor', 'rm_title'].includes(id)) {
+    S.prefs.reportMeta = {
+      ...S.prefs.reportMeta,
+      researcher: $('#rm_researcher')?.value || '',
+      supervisor: $('#rm_supervisor')?.value || '',
+      title: $('#rm_title')?.value || ''
+    };
+    savePrefs();
+  }
+});
+
+V.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.dataset.toggle) {
+    const todo = S.todos.find(x => x.id === t.dataset.toggle);
+    if (!todo) return;
+    todo.is_completed = t.checked;
+    await StorageEngine.put('todos', todo);
+    renderNav();
+    const row = t.closest('.card, li');
+    if (row) row.classList.toggle('todo-done', t.checked);
+    if (S.tab === 'todos' && S.todoFilter !== 'all') setTimeout(render, 320);
+    else if (S.tab === 'logs') render();
+  } else if (t.id === 'f_attach' && t.files && t.files.length) {
+    syncFormToDraft();
+    for (const file of [...t.files]) {
+      try {
+        const compressed = await compressImageFile(file);
+        S.draft.attachments.push(compressed);
+      } catch (err) {
+        toast(err.message || 'Gagal memproses gambar');
+      }
+    }
+    t.value = '';
+    rerenderForm();
+  } else if (t.id === 'importFile' && t.files[0]) {
+    await importData(t.files[0]);
+    t.value = '';
+  } else if (t.id === 'rm_todos' || t.id === 'rm_stats') {
+    S.prefs.reportMeta = {
+      ...S.prefs.reportMeta,
+      includeTodos: !!$('#rm_todos')?.checked,
+      includeStats: !!$('#rm_stats')?.checked
+    };
+    savePrefs();
+  }
+});
+
+V.addEventListener('paste', e => {
+  const ta = e.target;
+  if (!ta || ta.id !== 'f_content' || !e.clipboardData) return;
+  const html = e.clipboardData.getData('text/html');
+  const plain = e.clipboardData.getData('text/plain') || '';
+  const hasRichTags = html && /<(table|h[1-6]|ul|ol|blockquote|pre|strong|b|em)\b/i.test(html);
+  const looksLikeMd = /(^#{1,6}\s|\*\*|```|^\|.+\|)/m.test(plain);
+  if (hasRichTags && !looksLikeMd) {
+    const md = htmlToMarkdown(html);
+    if (md) {
+      e.preventDefault();
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? ta.value.length;
+      ta.value = ta.value.slice(0, start) + md + ta.value.slice(end);
+      ta.selectionStart = ta.selectionEnd = start + md.length;
+      autoGrowEditor();
+      const ns = $('#noteStats');
+      if (ns) { const ws = wordStats(ta.value); ns.textContent = `${ws.words} kata · ${ws.chars} karakter`; }
+      scheduleDraftSave();
+      toast('Format AI dirapikan ke Markdown');
+    }
+  }
+});
+
+/* ============ Swipe: open (swipe right from left edge) / close (swipe left on sidebar or backdrop) ============ */
+(() => {
+  let sx = 0, sy = 0, mode = null;
+  document.addEventListener('touchstart', e => {
+    mode = null;
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0]; sx = t.clientX; sy = t.clientY;
+    if (S.prefs.sidebar && e.target.closest('#sidebar, #sidebarBackdrop')) mode = 'close';
+    else if (!S.prefs.sidebar && sx < Math.max(90, innerWidth * 0.28) && !e.target.closest('input,textarea,select,#ctx')) mode = 'open';
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (!mode) return;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (mode === 'open' && dx > 0) S.prefs.sidebar = true;
+      else if (mode === 'close' && dx < 0) S.prefs.sidebar = false;
+      else { mode = null; return; }
+      applyPrefs(); savePrefs();
+    }
+    mode = null;
+  }, { passive: true });
+})();
+
+/* ============ Init ============ */
+(async () => {
+  try { await StorageEngine.open(); await load(); }
+  catch (err) { toast('IndexedDB tidak tersedia: data tidak akan tersimpan'); console.error(err); }
+  render();
+})();
+</script>
+</body>
+</html>
