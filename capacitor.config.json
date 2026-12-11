@@ -1,0 +1,8 @@
+{
+  "appId": "com.fiqx23.fiqlogapp",
+  "appName": "FiqLog",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
